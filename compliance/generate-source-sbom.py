@@ -105,6 +105,8 @@ font='frontend/public/fonts/Onest-Variable.ttf'; check(sha(font)==sha('desktop/n
 root_edges.append(add('data:onest','data','Onest Variable','2.001','OFL-1.1',H(sha(font)),file=font,also='desktop/native/Onest-Variable.ttf',notice='LICENSES/Onest-OFL-1.1.txt'))
 for f in ['desktop/assets/dialog.png','desktop/assets/dialog-unread.png','desktop/assets/dialog.ico','desktop/native/ring.wav','frontend/lineStickers.tsx']:
     sticker=f.endswith('.tsx');root_edges.append(add('asset:'+f,'data',f,lic='MIT' if sticker else 'AGPL-3.0-only',hashes=H(sha(f)),notice='LICENSES/Line-Stickers.txt' if sticker else 'COPYRIGHT.md',role='original artwork/sound as identified by the owner'))
+for f in sorted(Path('frontend/public/stickers/newyear2027').glob('*.webp')):
+    root_edges.append(add('asset:'+f.as_posix(),'data',f.as_posix(),lic='AGPL-3.0-only',hashes=H(sha(f)),notice='COPYRIGHT.md',role='original Cyberraven holiday sticker artwork'))
 for f in sorted(Path('compliance/media-source/sources').glob('*.zip')):
     # Pristine FFmpeg sources include optional code under multiple licenses, not just the LGPL build configuration.
     ff='FFMPEG' in f.name;check(ff or 'OPUS' in f.name, 'Review new source archive')
@@ -149,7 +151,7 @@ d=hashlib.sha256(); nfiles=0
 for f in sorted(f for base in ('.github','backend','frontend','desktop','deploy','qa','scripts') for f in Path(base).rglob('*') if f.is_file() and not (set(f.parts)&{'node_modules','dist','__pycache__'}) and f.suffix not in ('.pyc','.pyo')):
     check(not f.is_symlink(),'Unexpected source symlink '+str(f))
     d.update(f.as_posix().encode()+b'\0'+hashlib.sha256(f.read_bytes()).digest());nfiles+=1
-doc={"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"metadata":{"component":{"type":"application","bom-ref":top,"name":"BLACK CODEX DIALOG (AUTH RC, source only)","version":version,"licenses":[{"license":{"id":"AGPL-3.0-only"}}]},"properties":props(scope="Repository source, the three lockfiles (all platform variants), Go modules, supplied upstream assets/media source and pinned external inputs. No generated DIALOG executables, installers or image layers. Not a complete transitive bill for build toolchains or third-party source archives.",source_input_files=nfiles,source_inputs_sha256=d.hexdigest())},"components":[C[k] for k in sorted(C)],"dependencies":[{"ref":k,"dependsOn":sorted(set(v))} for k,v in sorted(edges.items())],"compositions":[{"aggregate":"incomplete","assemblies":[top]}]}
+doc={"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"metadata":{"component":{"type":"application","bom-ref":top,"name":"BLACK CODEX DIALOG (First 50 candidate, source only)","version":version,"licenses":[{"license":{"id":"AGPL-3.0-only"}}]},"properties":props(scope="Repository source, the three lockfiles (all platform variants), Go modules, supplied upstream assets/media source and pinned external inputs. No generated DIALOG executables, installers or image layers. Not a complete transitive bill for build toolchains or third-party source archives.",source_input_files=nfiles,source_inputs_sha256=d.hexdigest())},"components":[C[k] for k in sorted(C)],"dependencies":[{"ref":k,"dependsOn":sorted(set(v))} for k,v in sorted(edges.items())],"compositions":[{"aggregate":"incomplete","assemblies":[top]}]}
 out=(json.dumps(doc,ensure_ascii=False,indent=2)+'\n').encode()
 p=Path('SBOM.cdx.json')
 if a.check:check(p.is_file() and p.read_bytes()==out,"SBOM differs; regenerate and review before release")

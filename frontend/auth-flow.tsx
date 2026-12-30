@@ -27,12 +27,17 @@ async function post<T>(path:string,data:unknown,status:number,signal:AbortSignal
  return r.json();
 }
 function requireOK(v:{ok?:unknown}){if(v?.ok!==true)throw new AuthError(502)}
+const loginRejected='Не удалось войти. Проверьте почту и пароль. Если почта не подтверждена, запросите новое письмо.';
 function errorText(e:unknown,mode:Mode){
  if(!(e instanceof AuthError))return 'Не удалось связаться с сервером. Проверьте соединение и попробуйте снова.';
  const s=e.status;
  if(s===429)return 'Слишком много попыток. Попробуйте позже.';
- if(s===403&&mode==='register')return 'Регистрация сейчас закрыта.';
- if(mode==='login'&&(s===400||s===401||s===403))return 'Не удалось войти. Проверьте почту и пароль. Если почта не подтверждена, запросите новое письмо.';
+ if(mode==='register'||mode==='verify'||mode==='resend'){
+  if(s===423)return 'Набор временно приостановлен. Если у вас уже есть аккаунт, войдите.';
+  if(s===409)return 'Все места публичной беты заняты. Если у вас уже есть аккаунт, войдите.';
+  if(s===403)return 'Регистрация сейчас закрыта. Если у вас есть аккаунт, войдите.';
+ }
+ if(mode==='login'&&(s===400||s===401||s===403))return loginRejected;
  if(mode==='verify'&&s===400)return 'Не удалось подтвердить почту. Проверьте пароль и срок действия ссылки или запросите новое письмо.';
  if(mode==='reset'&&s===400)return 'Не удалось изменить пароль. Ссылка недействительна или истекла. Запросите новое письмо.';
  if(s===400)return 'Проверьте введённые данные.';
@@ -53,6 +58,15 @@ function PasswordField({name='password',title='Пароль',create=false,min=fa
 }
 export function AuthFlow({brand,handleField,action,clearAction,done}:{brand:React.ReactNode;handleField:React.ReactNode;action?:AuthAction;clearAction:()=>void;done:(u:U)=>void}){
  const [mode,S]=useState<Mode>(action?.kind??'login'),[error,E]=useState(''),[busy,B]=useState(false);
+ const [intake,setIntake]=useState<'open'|'full'|'closed'|'paused'|'unknown'>('unknown');
+ useEffect(()=>{
+  if(mode!=='register'&&mode!=='resend'&&mode!=='verify')return;
+  const c=new AbortController();setIntake('unknown');
+  void fetch('/api/registration-status',{credentials:'same-origin',cache:'no-store',redirect:'error',signal:c.signal})
+   .then(async r=>{if(!r.ok)return;const v=await r.json();if(!c.signal.aborted&&['open','full','closed','paused'].includes(v.state))setIntake(v.state)})
+   .catch(()=>{});return ()=>c.abort();
+ },[mode]);
+ const intakeStopped=(mode==='register'||mode==='resend'||mode==='verify')&&(intake==='full'||intake==='closed'||intake==='paused'&&mode!=='verify');
  const inFlight=useRef<AbortController|null>(null);
  useEffect(()=>()=>{inFlight.current?.abort();inFlight.current=null},[]);
  const go=(m:Mode)=>{if(m!=='verify'&&m!=='reset')clearAction();E('');S(m)};
@@ -93,7 +107,7 @@ export function AuthFlow({brand,handleField,action,clearAction,done}:{brand:Reac
  const choosing=mode==='register'||mode==='reset';
  const [title,intro]=content[mode];
  const actions=<>
-  {mode==='login'?<>{nav('Создать аккаунт','register','auth-nav-primary')}{nav('Не получили письмо?','resend')}</>:mode==='register'?<>{nav('Уже есть аккаунт? Войти','login','auth-nav-primary')}{nav('Не получили письмо?','resend')}</>:<>
+  {mode==='login'?<>{nav('Создать аккаунт','register','auth-nav-primary')}{error===loginRejected&&nav('Запросить новое письмо','resend')}</>:mode==='register'?<>{nav('Уже есть аккаунт? Войти','login','auth-nav-primary')}{nav('Не получили письмо?','resend')}</>:<>
    {(mode==='registerSent'||mode==='resendSent'||mode==='verify')&&nav('Запросить новое письмо','resend')}
    {mode==='forgotSent'||mode==='reset'?nav('Запросить новую ссылку','forgot'):null}
    {mode==='invalid'?<>{nav('Письмо подтверждения','resend')}{nav('Восстановить пароль','forgot')}</>:null}
@@ -101,7 +115,8 @@ export function AuthFlow({brand,handleField,action,clearAction,done}:{brand:Reac
   </>}
  </>;
  return <AuthView brand={brand} mode={mode} title={title} intro={intro} busy={busy} actions={actions}>
-  {submitted[mode]&&<form key={mode} data-register={mode==='register'} onSubmit={submit} aria-busy={busy}>
+  {intakeStopped&&<p role="status">{intake==='full'?'Все места публичной беты заняты. Если у вас уже есть аккаунт, войдите.':intake==='paused'?'Набор временно приостановлен. Если у вас уже есть аккаунт, войдите.':'Регистрация сейчас закрыта. Если у вас есть аккаунт, войдите.'}</p>}
+  {submitted[mode]&&!intakeStopped&&<form key={mode} data-register={mode==='register'} onSubmit={submit} aria-busy={busy}>
    <fieldset disabled={busy} className="auth-fields">
     {mode==='register'&&<><label>Имя<input name="name" required maxLength={64} autoComplete="name"/></label>{handleField}</>}
     {isRequest&&<label>Электронная почта<input name="email" type="email" required maxLength={320} autoComplete={mode==='login'?'username':'email'}/></label>}

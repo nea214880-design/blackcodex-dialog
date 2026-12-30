@@ -9,7 +9,7 @@ import dialogctl as op
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--base',required=True);a=p.parse_args();os.umask(0o077)
  base=op.canonical(a.base);s,m=op.load(str(base/'slot'));assert m['release']==op.RELEASE and m['email_mode']=='disabled','mock/no-mail slot only'
- assert (s/'policy/registration').read_bytes()==b'closed\n' and op.db_schema(s,m)==8 and not (s/'restored.json').exists(),'fresh registration/schema boundary'
+ assert (s/'policy/registration').read_bytes()==b'closed\n' and op.db_schema(s,m)==9 and not (s/'restored.json').exists(),'fresh registration/schema boundary'
  count=op.compose(s,m,'exec','-T','db','psql','-XAt','--set=ON_ERROR_STOP=1','--username=postgres','--dbname=dialog','--command=SELECT count(*) FROM users;',stdout=subprocess.PIPE).stdout.strip()
  assert count==b'0','test refuses nonempty user database (do not repeat over a previous copy)'
  assert not any(line.startswith('DIALOG_AUTH_SMTP_') for line in (s/'cfg/app.env').read_text().splitlines()) and (s/'cfg/smtp-password').stat().st_size==0,'SMTP not disabled'
@@ -38,5 +38,5 @@ def main():
   req('/api/logout',200,{},with_cookie=True);req('/api/me',401,with_cookie=True)
   token_count=op.compose(s,m,'exec','-T','db','psql','-XAt','--set=ON_ERROR_STOP=1','--username=postgres','--dbname=dialog','--command=SELECT (SELECT count(*) FROM pending_registrations),(SELECT count(*) FROM password_reset_tokens);',stdout=subprocess.PIPE).stdout.strip()
   assert token_count==b'0|0','mail disabled but token state present'
- print('AUTH_LOCAL_DOCKER_NO_MAIL_PASS (schema8, closed registration, origin, generic recovery acknowledgement, legacy/operator login, cookie/logout; fake/no SMTP)')
+ print('AUTH_LOCAL_DOCKER_NO_MAIL_PASS (schema9, closed registration, origin, generic recovery acknowledgement, legacy/operator login, cookie/logout; fake/no SMTP)')
 if __name__=='__main__':main()

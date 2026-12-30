@@ -7,3 +7,5 @@ This applies only to original material for which the project has the required ri
 This is a source-only beta tree, not a binary release or authorization to deploy publicly. Any later binary distribution must provide the exact Corresponding Source and scripts required by the license for each distributed binary; make the corresponding source of a modified network-interactive version available to its remote users, as required by section 13. Do not impose noncommercial-use or further restrictions on AGPL-covered code. Preserve copyright and warranty notices; review the final notice and source delivery before publication.
 
 Official text: https://www.gnu.org/licenses/agpl-3.0.html
+
+The original New Year 2027 Cyberraven stickers in `frontend/public/stickers/newyear2027/` were created for BLACK CODEX DIALOG. They are project artwork, under the project's AGPL-3.0-only terms; the existing Line Stickers MIT grant is unchanged.

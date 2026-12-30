@@ -41,5 +41,5 @@ class AuthDeploy(unittest.TestCase):
   with self.assertRaises(ValueError):op.policy(self.p,{'email_mode':'disabled'},'open')
   self.assertEqual((d/'registration').read_text(),'closed\n')
  def test_bearer_exclusion_and_seal(self):
-  self.assertEqual(set(op.BEARER_TABLES),{'sessions','pending_registrations','password_reset_tokens'});self.assertIn('cfg/smtp-password',op.SEALED);self.assertIn('DELETE FROM public.password_reset_tokens',op.CLEAR_BEARERS_SQL);self.assertEqual(op.SCHEMA,8)
+  self.assertEqual(set(op.BEARER_TABLES),{'sessions','pending_registrations','password_reset_tokens'});self.assertIn('cfg/smtp-password',op.SEALED);self.assertIn('DELETE FROM public.password_reset_tokens',op.CLEAR_BEARERS_SQL);self.assertEqual(op.SCHEMA,9)
 if __name__=='__main__':unittest.main()

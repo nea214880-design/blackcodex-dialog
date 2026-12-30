@@ -9,12 +9,12 @@ bash scripts/build-server.sh "$PWD/../dialog08-server-build"
 Выход: runtime/ с Linux x64 статическим Go-бинарником, bundle локального LiveKit SDK, Web, payload.json; LICENSES/; tar.gz с нормализованными метаданными архива и SHA256SUMS.txt. Сравнивайте SHA-256 двух независимых сборок с одинаковыми зафиксированными входами (не только payload.json). Сверка vendored LiveKit JS на байтовую идентичность lockfile-пакету обязательна. Проверьте созданный SHA256SUMS.txt, затем следуйте [локальной инструкции](../docs/SELF-HOST-RU.md). Для кандидата уже подтверждено изолированное локальное развёртывание и API login под TLS; при собственном запуске необходимо выполнить те же проверки заново. Внешнее развёртывание запрещено рекомендовать до устранения открытых security findings.
 
 ## Desktop
-**Windows x64, локальный неподписанный 0.8 Portable и Setup для разработки; публичная выдача бинарников пока BLOCKED.** Требуются собственная пустая папка, NSIS 3.13-1 и официальный архив Electron 45.8.2. Комплект точных исходников FFmpeg/Opus должен лежать в compliance/media-source/ дерева исходников; отсутствие или несовпадение блокирует сборку. См. [desktop/DESKTOP-RU.md](../desktop/DESKTOP-RU.md) и [README-MEDIA-RU-EN.md](../compliance/media-source/README-MEDIA-RU-EN.md). Команды создают кандидат, не устанавливают его и не подписывают.
+**Windows x64, локальный неподписанный 0.8 Portable и Setup для разработки; публичная выдача бинарников пока BLOCKED.** Требуются собственная пустая папка, NSIS 3.13-1 и официальный архив Electron 45.8.3. Комплект точных исходников FFmpeg/Opus должен лежать в compliance/media-source/ дерева исходников; отсутствие или несовпадение блокирует сборку. См. [desktop/DESKTOP-RU.md](../desktop/DESKTOP-RU.md) и [README-MEDIA-RU-EN.md](../compliance/media-source/README-MEDIA-RU-EN.md). Команды создают кандидат, не устанавливают его и не подписывают.
 ```bash
 bash scripts/fetch-nsis-debian.sh "$PWD/../nsis-build-tools"
-curl --fail --location --silent --show-error https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip -o ../electron-v45.8.2-win32-x64.zip
+curl --fail --location --silent --show-error https://github.com/electron/electron/releases/download/v45.8.3/electron-v45.8.3-win32-x64.zip -o ../electron-v45.8.3-win32-x64.zip
 export NSISDIR="$(cd ../nsis-build-tools/root/usr/share/nsis && pwd)"
-python3 scripts/build-windows.py --runtime ../electron-v45.8.2-win32-x64.zip --out ../desktop-qa-out --stage ../desktop-qa-stage --makensis "$(cd ../nsis-build-tools/root/usr/bin && pwd)/makensis"
+python3 scripts/build-windows.py --runtime ../electron-v45.8.3-win32-x64.zip --out ../desktop-qa-out --stage ../desktop-qa-stage --makensis "$(cd ../nsis-build-tools/root/usr/bin && pwd)/makensis"
 ```
 Сверьте SHA256SUMS.txt и внутренний PAYLOAD-SHA256.txt. Настоящая Windows приёмка отдельно: установка рядом со старой версией без изменения её ярлыка, URI и данных; первый вход в изолированный стенд, запуск Portable с отдельным профилем, выход, удаление только 0.8 и проверка прежнего клиента. Если Windows блокирует запуск, не отключать SmartScreen/Defender.
 
@@ -27,3 +27,7 @@ Workflow ci-unsigned.yml запускает только сборочные и �
 DIALOG_04_PG_BIN=/absolute/path/to/pg/bin bash qa/backend-eye-fixture.sh
 ```
 Тестовый RoomService — только сигнализация; не доказывает фактическую передачу аудио и видео. В облачной сборке оба ранее пропущенных Go теста прошли на PG 17.12. 
+
+
+## Целевая проверка First 50
+После сборки серверного runtime выполнить python3 qa/bridge-loopback-smoke.py /absolute/path/runtime/lk-bridge.cjs на проверенной версии Node. Используется реальный SDK в синтетическом loopback Twirp fixture; проверяются канонический origin, запрет перенаправлений и базовые RPC без передачи аудио/видео. Для проверки экрана входа и повторной отправки писем: в отдельной копии собрать frontend и запустить python3 qa/auth-entry-ui-mock.py с Playwright и DIALOG_CHROMIUM на sandboxed Chromium. HTTP ответы синтетические; проверка не заменяет нативную Windows-приёмку.

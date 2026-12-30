@@ -4,7 +4,7 @@ const exe=PE.NtExecutable.from(fs.readFileSync(src),{ignoreCert:true}),r=PE.NtEx
 const icons=Data.IconFile.from(fs.readFileSync(icon)).icons.map(e=>e.data);
 for(const g of Resource.IconGroupEntry.fromEntries(r.entries))Resource.IconGroupEntry.replaceIconsForResource(r.entries,g.id,g.lang,icons);
 for(const v of Resource.VersionInfo.fromEntries(r.entries)){
- for(const l of v.getAllLanguagesForStringValues()){v.setFileVersion(0,8,0,1,l.lang);v.setProductVersion(0,8,0,1,l.lang);v.setStringValues(l,{FileDescription:'BLACK CODEX DIALOG 0.8 Open Source Beta',InternalName:'BlackCodexDialog',ProductName:'BLACK CODEX DIALOG 0.8',CompanyName:'BLACK CODEX',OriginalFilename:'BlackCodexDialog.exe',LegalCopyright:'BLACK CODEX. Electron and Chromium notices bundled.'})}
+ for(const l of v.getAllLanguagesForStringValues()){v.setFileVersion(0,8,0,2,l.lang);v.setProductVersion(0,8,0,2,l.lang);v.setStringValues(l,{FileDescription:'BLACK CODEX DIALOG 0.8 Open Source Beta',InternalName:'BlackCodexDialog',ProductName:'BLACK CODEX DIALOG 0.8',CompanyName:'BLACK CODEX',OriginalFilename:'BlackCodexDialog.exe',LegalCopyright:'BLACK CODEX. Electron and Chromium notices bundled.'})}
  v.outputToResourceEntries(r.entries);
 }r.outputResource(exe);fs.writeFileSync(dest,new Uint8Array(exe.generate()));
 // Verify final PE and embedded resources. Do not copy the upstream certificate onto a changed binary.

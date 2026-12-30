@@ -75,6 +75,9 @@ def main():
     INSERT INTO sessions(digest,account,expires) VALUES (decode('{oldsession}','hex'),1,now()+interval '1 hour');""")
    cnt="select (select count(*) from users),(select count(*) from contacts),(select count(*) from messages),(select count(*) from files),(select count(*) from sessions)"
    assert sql('orig',cnt)=='2|1|1|1|1'
+   sql('postgres','CREATE DATABASE eight_baseline WITH TEMPLATE orig OWNER dialog;')
+   sql('eight_baseline',"SET ROLE dialog;"+(ROOT/'backend/migrations/008.sql').read_text()+";INSERT INTO dialog_migrations VALUES(8);UPDATE users SET email_verification_state='verified',email_verified_at=clock_timestamp() WHERE username='legacy_one';INSERT INTO auth_mail_attempts DEFAULT VALUES;")
+
    # Use the actual standard backup primitives and an independent one-day QA recipient.
    if not a.db_only:
     call(['gpg','--batch','--homedir',g,'--pinentry-mode','loopback','--passphrase','','--quick-generate-key','DIALOG AUTH fixture <backup@example.invalid>','rsa2048','cert','1d'],stdout=sp.DEVNULL,stderr=sp.DEVNULL,env=env)
@@ -103,19 +106,24 @@ def main():
     print(('PRE_CUTOVER_PG_ARCHIVE_BACKUP_RESTORE_PASS GPG_NOT_RUN' if a.db_only else 'PRE_CUTOVER_PG_GPG_BACKUP_RESTORE_PASS')+' sessions excluded, original unchanged')
     build=d/'backend';shutil.copytree(ROOT/'backend',build,ignore=shutil.ignore_patterns('__pycache__','*.pyc','node_modules'));shutil.copyfile(ROOT/'qa/auth-guard-integration_test.go',build/'auth_guard_integration_test.go')
     src_manifest=''.join(op.sha(x)+'  '+x.relative_to(build).as_posix()+'\n' for x in sorted(build.rglob('*')) if x.is_file()); print('TESTED_BACKEND_FIXTURE_MANIFEST_SHA256',hashlib.sha256(src_manifest.encode()).hexdigest());
-    for name in ('auth_flow.go','main.go','auth.go','auth_mail.go','migrations/008.sql'): print('TESTED_SHA',name,op.sha(build/name))
+    for name in ('auth_flow.go','main.go','auth.go','auth_mail.go','auth_mail_quota.go','migrations/008.sql','migrations/009.sql'): print('TESTED_SHA',name,op.sha(build/name))
     g_env=dict(env,GOTOOLCHAIN='local',GOPROXY='off',GOSUMDB='off',GOMODCACHE=str(a.gomodcache.resolve()),GOCACHE=str(a.work/'go-cache-auth'),DIALOG_GUARD_TEST_DSN=f'postgres://dialog:{pw}@127.0.0.1:{port}/guarded?sslmode=disable',DIALOG_GUARD_TEST_PASS=legacy,DIALOG_STORAGE_DIR=str(d/'blobs'))
     call([a.go.resolve(),'test','-count=1','-run','^TestGuardianPGIntegration$','-v','-timeout','240s','.'],cwd=build,env=g_env)
-    schema=sql('guarded','SELECT max(version) FROM dialog_migrations');assert schema=='8'
+    env8=dict(g_env,DIALOG_EIGHT_BASELINE_DSN=f'postgres://dialog:{pw}@127.0.0.1:{port}/eight_baseline?sslmode=disable')
+    call([a.go.resolve(),'test','-count=1','-run','^TestFirst50SchemaEight$','-v','.'],cwd=build,env=env8)
+
+    schema=sql('guarded','SELECT max(version) FROM dialog_migrations');assert schema=='9'
     assert sql('guarded','SELECT count(*) FROM users WHERE email_verification_state=\'legacy\'')=='2'
     assert sql('guarded','SELECT body FROM messages')=='AUTH migration fixture' and (d/'blobs'/key).read_bytes()==a_bytes
-    # A fresh dump from schema 008 must exclude every bearer table while retaining active users and data.
-    source=sql('guarded',cnt).split('|')[:4];budget=sql('guarded','SELECT count(*) FROM auth_mail_attempts');assert int(budget)>0;new=snapshot('guarded',8);restore('restored8',new)
+    # A fresh dump from schema 009 must exclude every bearer table while retaining active users and data.
+    source=sql('guarded',cnt).split('|')[:4];budget=sql('guarded','SELECT count(*) FROM auth_mail_attempts');assert int(budget)>0;new=snapshot('guarded',9);restore('restored8',new)
     assert sql('restored8',cnt).split('|')==source+['0']
     assert sql('restored8','SELECT (SELECT count(*) FROM pending_registrations),(SELECT count(*) FROM password_reset_tokens)')=='0|0'
+    assert sql('restored8','SELECT seat_limit,admitted,exhausted FROM public_beta_seats')==sql('guarded','SELECT seat_limit,admitted,exhausted FROM public_beta_seats')=='50|2|f'
+    assert sql('restored8','SELECT purpose,count(*) FROM auth_mail_attempts GROUP BY purpose ORDER BY purpose')==sql('guarded','SELECT purpose,count(*) FROM auth_mail_attempts GROUP BY purpose ORDER BY purpose')
     assert sql('restored8','SELECT count(*) FROM auth_mail_attempts')==budget and sql('restored8','SELECT count(*) FROM users WHERE email_verification_state=\'verified\'')==sql('guarded','SELECT count(*) FROM users WHERE email_verification_state=\'verified\'')
     assert sql('restored8','SELECT body FROM messages')=='AUTH migration fixture' and sql('rollback',cnt)=='2|1|1|1|0' and sql('orig',cnt)=='2|1|1|1|1'
-    print(('SCHEMA8_PG_ARCHIVE_RESTORE_PASS GPG_NOT_RUN' if a.db_only else 'SCHEMA8_PG_GPG_RESTORE_PASS')+' active accounts/messages/contacts/file preserved; bearer tables excluded')
+    print(('SCHEMA9_PG_ARCHIVE_RESTORE_PASS GPG_NOT_RUN' if a.db_only else 'SCHEMA9_PG_GPG_RESTORE_PASS')+' active accounts/messages/contacts/file preserved; bearer tables excluded')
     if a.old_runtime:rollback_login(a,d,rollback_dsn=f'postgres://dialog:{pw}@127.0.0.1:{port}/rollback?sslmode=disable',legacy=legacy,blob_dir=str(old/'blobs'),env=env)
     assert sql('rollback',cnt)=='2|1|1|1|0' and sql('rollback','SELECT max(version) FROM dialog_migrations')=='7'
     print('ROLLBACK_PRE_CUTOVER_SCHEMA7_PASS pre-copy unchanged; post-cutover writes intentionally not represented')

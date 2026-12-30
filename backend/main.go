@@ -48,22 +48,26 @@ var sessionSchema string
 //go:embed migrations/008.sql
 var authSchema string
 
+//go:embed migrations/009.sql
+var betaSeatsSchema string
+
 type server struct {
-	metrics          *appMetrics
-	registration     *signupControl
-	deployment       deploymentProfile
-	loginIPs         loginIPLimiter
-	voice            voiceRuntime
-	db               *sql.DB
-	hub              hub
-	cookie           string
-	authSlots        chan struct{}
-	authLimit        authLimiter
-	actions          actionLimiter
-	dummy            []byte
-	authFlow         *authState
-	authDailyMailCap int
-	authRateSlots    chan struct{}
+	betaReadSlots chan struct{}
+	metrics       *appMetrics
+	registration  *signupControl
+	deployment    deploymentProfile
+	loginIPs      loginIPLimiter
+	voice         voiceRuntime
+	db            *sql.DB
+	hub           hub
+	cookie        string
+	authSlots     chan struct{}
+	authLimit     authLimiter
+	actions       actionLimiter
+	dummy         []byte
+	authFlow      *authState
+	authQuota     *authMailQuota
+	authRateSlots chan struct{}
 }
 
 func migrate(db *sql.DB) error {
@@ -146,7 +150,15 @@ func migrate(db *sql.DB) error {
 		if _, e = tx.Exec("INSERT INTO dialog_migrations VALUES(8)"); e != nil {
 			return e
 		}
+		fallthrough
 	case 8:
+		if _, e = tx.Exec(betaSeatsSchema); e != nil {
+			return e
+		}
+		if _, e = tx.Exec("INSERT INTO dialog_migrations VALUES(9)"); e != nil {
+			return e
+		}
+	case 9:
 	default:
 		return fmt.Errorf("unsupported schema %d", v)
 	}
@@ -174,7 +186,7 @@ func main() {
 	if me != nil {
 		log.Fatal("invalid authentication mail configuration")
 	}
-	mailCap, ce := authMailCapFromEnv()
+	mailQuota, ce := authQuotaFromEnv()
 	if ce != nil {
 		log.Fatal(ce)
 	}
@@ -203,7 +215,7 @@ func main() {
 		log.Fatal("migration: ", e)
 	}
 	s := &server{db: db, registration: newSignupControl(os.Getenv("DIALOG_REGISTRATION_POLICY_FILE")), cookie: profile.cookieName(port), deployment: profile, authSlots: make(chan struct{}, 4), dummy: dummyPassword()}
-	s.authDailyMailCap = mailCap
+	s.authQuota = &mailQuota
 	if e = s.voiceBoot(); e != nil {
 		log.Fatal("voice startup: ", e)
 	}
@@ -377,6 +389,7 @@ func (s *server) routes() *http.ServeMux {
 			send(w, ok)
 		}
 	})
+	mux.HandleFunc("GET /api/registration-status", s.betaStatus)
 	mux.HandleFunc("POST /api/register", s.auth)
 	mux.HandleFunc("POST /api/login", s.auth)
 	mux.HandleFunc("POST /api/auth/verify", s.verifyEmail)

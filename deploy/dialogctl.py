@@ -6,8 +6,8 @@ from urllib.parse import urlsplit
 HERE=Path(__file__).resolve().parent
 LK='5d8ed93ce31a93b8bb27c9f84a299844c59f85ec47bed3b685332943c6b6eed9'
 OLD={'4c878dabf693d9310f7e21205b8f7c21d62a80712f53694cd1b7810c6b47e2e1','61688a6213301d590cb60b82d624915fef814443b68a4b63b0f5858c8ff35e2f'}
-RELEASE='0.8-auth-guardian'
-SCHEMA=8
+RELEASE='0.8-first50'
+SCHEMA=9
 BEARER_TABLES=('sessions','pending_registrations','password_reset_tokens')
 DOCKER=['docker','--host','unix:///var/run/docker.sock']
 from localplan import parse_pair
@@ -122,13 +122,15 @@ def init(args):
  front,private=parse_pair(args.front_subnet,args.private_subnet)
  mail,pw=mail_config(args.smtp_config,args.smtp_password_file)
  ck(1<=args.account_cap<=100000 and 1<=args.mail_daily_cap<=1000,'invalid account or mail daily cap')
+ reserve=min(20,args.mail_31day_cap) if args.mail_reset_reserve is None else args.mail_reset_reserve
+ ck(0<=args.mail_31day_cap<=100000 and 0<=reserve<=args.mail_31day_cap and (args.mail_31day_cap==0 or reserve>=1),'invalid rolling mail cap or reset reserve')
  slot.mkdir(mode=0o700); (slot/'blobs').mkdir(mode=0o700); (slot/'cfg').mkdir(mode=0o700); (slot/'policy').mkdir(mode=0o700)
  write(slot/'policy'/'registration','closed\n')
  p=slot/'cfg'; token=secrets.token_hex(32);lkid=secrets.token_hex(10);lksecret=secrets.token_hex(32); admin=secrets.token_hex(32)
- meta={'format':1,'release':RELEASE,'media_udp':media,'runtime':args.runtime_sha,'origin':args.origin,'project':'bc08'+secrets.token_hex(8),'uid':os.getuid(),'gid':os.getgid(),'runtime_dir':str(rt),'livekit':str(lk),'email_mode':mail.get('DIALOG_AUTH_SMTP_MODE','disabled'),'account_cap':args.account_cap,'mail_daily_cap':args.mail_daily_cap}
+ meta={'format':1,'release':RELEASE,'media_udp':media,'runtime':args.runtime_sha,'origin':args.origin,'project':'bc08'+secrets.token_hex(8),'uid':os.getuid(),'gid':os.getgid(),'runtime_dir':str(rt),'livekit':str(lk),'email_mode':mail.get('DIALOG_AUTH_SMTP_MODE','disabled'),'account_cap':args.account_cap,'mail_daily_cap':args.mail_daily_cap,'mail_31day_cap':args.mail_31day_cap,'mail_reset_reserve':reserve}
  write(slot/'slot.json',asjson(meta));write(p/'Caddyfile',caddy(args.origin));shutil.copyfile(certf,p/'cert.pem');shutil.copyfile(key,p/'key.pem')
  write(p/'db.env','POSTGRES_PASSWORD='+admin+'\nDIALOG_DB_PW='+token+'\n')
- write(p/'app.env','DATABASE_URL=postgres://dialog:'+token+'@db:5432/dialog?sslmode=disable\nDIALOG_LK_KEY='+lkid+'\nDIALOG_LK_SECRET='+lksecret+'\nDIALOG_AUTH_ACCOUNT_CAP='+str(args.account_cap)+'\nDIALOG_AUTH_MAIL_DAILY_CAP='+str(args.mail_daily_cap)+'\n'+''.join(k+'='+v+'\n' for k,v in sorted(mail.items())))
+ write(p/'app.env','DATABASE_URL=postgres://dialog:'+token+'@db:5432/dialog?sslmode=disable\nDIALOG_LK_KEY='+lkid+'\nDIALOG_LK_SECRET='+lksecret+'\nDIALOG_AUTH_ACCOUNT_CAP='+str(args.account_cap)+'\nDIALOG_AUTH_MAIL_DAILY_CAP='+str(args.mail_daily_cap)+'\nDIALOG_AUTH_MAIL_31DAY_CAP='+str(args.mail_31day_cap)+'\nDIALOG_AUTH_MAIL_RESET_RESERVE='+str(reserve)+'\n'+''.join(k+'='+v+'\n' for k,v in sorted(mail.items())))
  with (p/'smtp-password').open('xb') as f:f.write(pw)
  (p/'smtp-password').chmod(0o600)
  # No operator input is interpolated into SQL; psql provides variable quoting.
@@ -220,7 +222,7 @@ def unbox(archive,dest):
  ck(allowed<=seen,'incomplete backup');m=json.loads((dest/'manifest.json').read_text())
  ck(isinstance(m,dict) and m==file_manifest(dest),'snapshot integrity mismatch')
  info=json.loads((dest/'backup.json').read_text())
- ck(info.get('format')==1 and info.get('postgres_major')==16 and H.fullmatch(info.get('source_runtime','')) and ('db_schema' not in info or info['db_schema'] in (7,SCHEMA)),'unsupported snapshot')
+ ck(info.get('format')==1 and info.get('postgres_major')==16 and H.fullmatch(info.get('source_runtime','')) and ('db_schema' not in info or info['db_schema'] in (7,8,SCHEMA)),'unsupported snapshot')
  with (dest/'database.dump').open('rb') as f: ck(f.read(5)==b'PGDMP','not a PostgreSQL custom dump')
  return info
 def exclusive_output(dest,writer):
@@ -276,21 +278,34 @@ def restore(a,s,m):
   compose(s,m,'up','-d','--wait','db')
   with (data/'database.dump').open('rb') as i: compose(s,m,'exec','-T','db','pg_restore','--single-transaction','--exit-on-error','--no-owner','--no-acl','--username=postgres','--role=dialog','--dbname=dialog',stdin=i)
   # Never revive bearer sessions or tokens, including older snapshots.
-  schema=db_schema(s,m);ck(schema in (7,SCHEMA) and ('db_schema' not in info or info['db_schema']==schema),'unsupported restored database schema')
+  schema=db_schema(s,m);ck(schema in (7,8,SCHEMA) and ('db_schema' not in info or info['db_schema']==schema),'unsupported restored database schema')
   clear_bearers(s,m)
   if (data/'blobs').is_dir():
    for f in (data/'blobs').iterdir(): shutil.copyfile(f,s/'blobs'/f.name); ck(sha(s/'blobs'/f.name)==sha(f),'restore storage checksum failure')
   write(s/'restored.json',asjson({'encrypted_backup_sha256':a.sha256,'source_runtime':a.source_runtime,'target_runtime':m['runtime'],'blob_count':len(list((s/'blobs').iterdir())),'source_schema':schema,'target_schema':SCHEMA,'bearer_state':'revoked'}))
   (s/'restore.pending').unlink()
  print('RESTORED (app offline); credentials rotated; verify accounts, current rights and revocations before start.')
+def beta_query(s,m,sql):
+ ck(not (s/'restore.pending').exists() and (s/'operated').is_file(), 'first initialize this slot closed')
+ return compose(s,m,'exec','-T','db','psql','-XAt','--set=ON_ERROR_STOP=1','--username=postgres','--dbname=dialog','--command='+sql,stdout=sp.PIPE,text=True).stdout.strip()
+def beta_limit(s,m,limit=None):
+ if limit is None:
+  print('BETA_SEATS limit|admitted|exhausted:',beta_query(s,m,'SELECT seat_limit,admitted,exhausted FROM public.public_beta_seats WHERE singleton;'));return
+ ck(type(limit) is int and 0<=limit<=100000,'limit must be an integer in 0..100000')
+ row=beta_query(s,m,'UPDATE public.public_beta_seats SET seat_limit='+str(limit)+',exhausted=exhausted OR admitted>='+str(limit)+' WHERE singleton RETURNING seat_limit,admitted,exhausted;')
+ ck(bool(row) and 'UPDATE 1' in row,'quota row missing')
+ print('BETA_LIMIT_UPDATED (registration not opened)')
 def policy(s,m,mode=None):
  d=s/'policy'; f=d/'registration'
  ck(d.is_dir() and d.resolve()==d and d.stat().st_uid==os.getuid() and not d.stat().st_mode&0o077,'unsafe policy directory')
  if mode is None:
-  print('REGISTRATION', 'open' if regular(f) and not f.stat().st_mode&0o022 and f.stat().st_size==5 and f.read_bytes()==b'open\n' else 'closed');return
+  print('REGISTRATION_POLICY', 'open' if regular(f) and not f.stat().st_mode&0o022 and f.stat().st_size==5 and f.read_bytes()==b'open\n' else 'closed');return
  if mode=='open':
   ck(m.get('email_mode') in ('implicit-tls','starttls'),'registration requires explicitly configured TLS SMTP; keep closed')
   ck(not (s/'restore.pending').exists() and (s/'operated').is_file(),'first start the isolated slot with registration closed')
+  ck(regular(f) and not f.stat().st_mode&0o022 and f.stat().st_size==7 and f.read_bytes()==b'closed\n', 'close the manual file gate first, then explicitly open; no implicit rearm')
+  ck('UPDATE 1' in beta_query(s,m,'UPDATE public.public_beta_seats SET exhausted=false WHERE singleton AND admitted<seat_limit RETURNING 1;'),'no beta seats available; registration stays closed')
+
  t=None
  try:
   with tempfile.NamedTemporaryFile(dir=d,prefix='.pending-',delete=False) as out:
@@ -324,6 +339,7 @@ def action(a):
  s,m=load(a.slot)
  with (s/'lock').open('a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  if a.cmd=='beta-limit':return beta_limit(s,m,a.limit)
   if a.cmd=='registration': return policy(s,m,a.mode)
   if a.cmd=='probe-udp': return udp_probe(s,m)
   if a.cmd=='backup': return backup(a,s,m)
@@ -352,8 +368,8 @@ def action(a):
     if ready:break
     time.sleep(1)
    if not ready:
-    compose(s,m,'stop');raise ValueError('expected schema 8 not reached; this slot stopped, keep old slot untouched')
-   print('SCHEMA_8_READY')
+    compose(s,m,'stop');raise ValueError('expected schema 9 not reached; this slot stopped, keep old slot untouched')
+   print('SCHEMA_9_READY')
    print('CONTAINERS STARTED; operator must verify HTTPS/health, trust chain, provisioning and client auth. Not external media evidence.')
 def fetch(a):
  # Only a public pinned GitHub asset. No service starts; local input works offline.
@@ -379,14 +395,17 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);subs=p.add_subparsers(dest='cmd',required=True)
  q=subs.add_parser('pack-runtime');q.add_argument('--source',required=True);q.add_argument('--dest',required=True)
  q=subs.add_parser('fetch-livekit');q.add_argument('--output',required=True);q.add_argument('--archive')
- for n in ('init','config','up','stop','backup','restore','account','registration','probe-udp'):
+ for n in ('init','config','up','stop','backup','restore','account','registration','beta-limit','probe-udp'):
   q=subs.add_parser(n);q.add_argument('--slot',required=True)
+  if n=='beta-limit': q.add_argument('--limit',type=int)
   req={'init':['runtime','runtime-sha','livekit','cert','key','origin','front-subnet','private-subnet'],'backup':['output','recipient'],'restore':['backup','sha256','source-runtime'],'account':['email','username','name']}.get(n,[])
   for k in req:q.add_argument('--'+k,required=True)
   if n=='init':
    q.add_argument('--media-udp',type=int,default=0,help='one explicit Windows loopback UDP mux; default off on host')
-   q.add_argument('--account-cap',type=int,default=1000,help='finite public account cap')
-   q.add_argument('--mail-daily-cap',type=int,default=50,help='durable maximum mail admissions per day')
+   q.add_argument('--account-cap',type=int,default=1000,help='absolute safety ceiling for all accounts; distinct from the 50 new public seats')
+   q.add_argument('--mail-daily-cap',type=int,default=50,help='durable maximum mail admissions per 24 elapsed hours')
+   q.add_argument('--mail-31day-cap',type=int,default=100,help='maximum mail admissions per rolling 744 hours; 0 stops all mail')
+   q.add_argument('--mail-reset-reserve',type=int,help='rolling protected pool for resets (default min(20, mail-31day-cap))')
    q.add_argument('--smtp-config',help='optional private JSON; activates configured mail when app runs; default off')
    q.add_argument('--smtp-password-file',help='optional owner-only password file required if SMTP username is configured')
   if n=='registration':q.add_argument('--mode',choices=('open','closed'))

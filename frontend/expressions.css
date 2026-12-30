@@ -17,12 +17,13 @@
 .expression-picker .xp-icons,.expression-picker .xp-sets {display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:2px;margin-bottom:8px}
 .expression-picker .xp-icons button {height:36px;font:22px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 .expression-picker .xp-sets {grid-template-columns:repeat(4,minmax(0,1fr))}
-.expression-picker .xp-sets button {min-width:0;aspect-ratio:1}
-.expression-picker .xp-sets svg {width:100%;height:auto}
+.expression-picker .xp-sets button {min-width:0;aspect-ratio:1;position:relative}
+.expression-picker .xp-sets .line-sticker {width:100%;height:auto}
+.expression-picker .xp-sticker-emoji {position:absolute;bottom:2px;right:2px;border-radius:4px;padding:1px 3px;background:var(--paper);font:13px/1.2 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;pointer-events:none}
 .expression-picker .xp-sets button[aria-pressed=true] {outline:1px solid var(--accent);outline-offset:-1px;background:var(--bg)}
 .expression-picker .xp-sets button[aria-pressed=true]:focus-visible {outline-width:2px}
 .expression-picker .xp-preview {display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
-.expression-picker .xp-preview svg {width:min(112px,16dvh);height:auto}
+.expression-picker .xp-preview .line-sticker {width:min(112px,16dvh);height:auto}
 .expression-picker .xp-preview strong {display:block;margin-bottom:8px}
 .expression-picker .xp-preview button {background:var(--accent);color:var(--paper);font-size:14px;padding:8px 12px}
 .expression-picker .xp-preview button:hover {background:var(--nav)}

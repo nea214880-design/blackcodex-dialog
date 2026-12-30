@@ -1,7 +1,7 @@
 {
   "name": "black-codex-dialog",
   "productName": "BLACK CODEX DIALOG 0.8",
-  "version": "0.8.0-rc.1",
+  "version": "0.8.0-beta.2",
   "description": "BLACK CODEX DIALOG 0.8 Open Source Beta",
   "main": "main.cjs",
   "private": true,

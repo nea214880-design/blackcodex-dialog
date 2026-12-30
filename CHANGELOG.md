@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.8.0-beta.2 — First 50 (source only)
+- Add 12 New Year Cyberraven stickers to the existing shared web/desktop catalog.
+- Introduce operator-managed public beta capacity and fail-closed registration.
+- Prepare gated direct Windows download links and a lightweight private 72-hour pilot monitor.
+- Preserve a rolling mail-attempt cap with a protected password-reset reserve. Owner verified one confirmation and one password-reset message on an isolated local contour; no production mail or public registration is implied.
+- Show a context-specific resend action after generic login failure rather than a permanent resend link on ordinary sign-in.
+- Pin the one-shot LiveKit SDK bridge to the validated loopback origin and refuse all HTTP redirects with no SDK failover.
+- Keep binary distribution and public registration blocked until their respective acceptance gates pass.
+
 ## 0.8 AUTH RC — final source audit
 - Return an explicit 429 and Retry-After when the local sign-in admission limit rejects a request.
 - Normalize server package archive metadata for byte-for-byte rebuild verification.

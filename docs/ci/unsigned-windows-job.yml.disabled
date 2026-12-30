@@ -15,8 +15,8 @@
       - name: Fetch and verify official Electron runtime
         run: |
           cd "$RUNNER_TEMP"
-          curl --fail --location --silent --show-error https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip -o electron.zip
-          echo '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3  electron.zip' | sha256sum -c
+          curl --fail --location --silent --show-error https://github.com/electron/electron/releases/download/v45.8.3/electron-v45.8.3-win32-x64.zip -o electron.zip
+          echo 'ecd177071a451c969516cc945187ea1c9dcd5c95804c852081e8d36a994c7600  electron.zip' | sha256sum -c
       - name: Build isolated unsigned 0.8 candidates
         run: |
           export NSISDIR="$RUNNER_TEMP/dialog-nsis/root/usr/share/nsis"

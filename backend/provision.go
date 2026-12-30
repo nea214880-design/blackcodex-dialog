@@ -61,8 +61,8 @@ func provisionAccount(in io.Reader) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	var schema int
-	if db.QueryRowContext(ctx, "SELECT COALESCE(max(version),0) FROM dialog_migrations").Scan(&schema) != nil || schema != 8 {
-		return errors.New("initialize app first; expected schema 8")
+	if db.QueryRowContext(ctx, "SELECT COALESCE(max(version),0) FROM dialog_migrations").Scan(&schema) != nil || schema != 9 {
+		return errors.New("initialize app first; expected schema 9")
 	}
 	digest, e := bcrypt.GenerateFromPassword([]byte(a.Password), cost)
 	if e != nil {

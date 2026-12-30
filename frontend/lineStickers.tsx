@@ -1,5 +1,6 @@
 // Original vector artwork for BLACK CODEX DIALOG. MIT, see LICENSES/Line-Stickers.txt.
 import React from 'react';
+import {ravenSticker,ravenStickers} from './ravenStickers';
 
 const cat = ['Привет','Люблю','Смеюсь','Ого','Отлично','Грустно'];
 const bit = ['Ура','Спасибо','Сплю','Думаю','Да','Нет'];
@@ -8,7 +9,9 @@ export const packs = [
   {name:'Робот Бит', ids:['line-party','line-thanks','line-sleep','line-think','line-yes','line-no']},
 ];
 const ids=packs.flatMap(p=>p.ids);
-export function stickerLabel(id:string){return [...cat,...bit][ids.indexOf(id)]||'Неизвестный стикер'}
+packs.push({name:'Киберворон · Новый год 2027',ids:ravenStickers.map(s=>s.id)});
+export function stickerEmoji(id:string){return ravenSticker(id)?.emoji}
+export function stickerLabel(id:string){const s=ravenSticker(id);return s?s.emoji+' '+s.label:[...cat,...bit][ids.indexOf(id)]||'Неизвестный стикер'}
 
 const ink='#14213b', blue='#2856c9', sky='#a3c8fd', shell='#f5fbff', coral='#ff8586', gold='#ffc659';
 function Love({x,y}:{x:number;y:number}){
@@ -60,6 +63,8 @@ function Robot({n}:{n:number}){
  </>;
 }
 export function Sticker({id}:{id:string}){
+ const raven=ravenSticker(id);
+ if(raven)return <img className="line-sticker" src={raven.src} width={148} height={148} alt={'Стикер: '+stickerLabel(id)} loading="lazy" decoding="async" draggable={false}/>;
  const k=ids.indexOf(id);
  if(k===-1)return <span>Неизвестный стикер</span>;
  return <svg className="line-sticker" role="img" aria-label={'Стикер: '+stickerLabel(id)} width="148" height="148" viewBox="-6 -6 140 140" stroke={ink} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.8">

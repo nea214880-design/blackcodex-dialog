@@ -12,6 +12,9 @@ var stickers = map[string]bool{
 	"line-hello": true, "line-love": true, "line-laugh": true, "line-wow": true,
 	"line-ok": true, "line-sad": true, "line-party": true, "line-thanks": true,
 	"line-sleep": true, "line-think": true, "line-yes": true, "line-no": true,
+	"line-ravenup": true, "line-ravenlove": true, "line-ravenangry": true, "line-ravensad": true,
+	"line-raventhink": true, "line-ravencool": true, "line-ravenlaugh": true, "line-ravenshock": true,
+	"line-ravensleep": true, "line-ravengift": true, "line-raventree": true, "line-raventoast": true,
 }
 
 // Fixed first-party picker catalogue; arbitrary Unicode text still works in messages.

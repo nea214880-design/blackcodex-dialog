@@ -5,9 +5,9 @@
   "metadata": {
     "component": {
       "type": "application",
-      "bom-ref": "dialog:source:0.8-auth-guardian",
-      "name": "BLACK CODEX DIALOG (AUTH RC, source only)",
-      "version": "0.8-auth-guardian",
+      "bom-ref": "dialog:source:0.8-first50",
+      "name": "BLACK CODEX DIALOG (First 50 candidate, source only)",
+      "version": "0.8-first50",
       "licenses": [
         {
           "license": {
@@ -23,11 +23,11 @@
       },
       {
         "name": "dialog:source_input_files",
-        "value": "175"
+        "value": "199"
       },
       {
         "name": "dialog:source_inputs_sha256",
-        "value": "fd31392216087f17fefcf811ea8bae661c56b0ea64ec0efc5c7bd22983a54dcb"
+        "value": "566571f73444bb9b23b5e8389dcf3bae88e73cf2a03d587e50d3534f8443f062"
       }
     ]
   },
@@ -148,7 +148,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3d311962b8a875ecacc10e38df3d7e25b9696e021360666b55eb1eeba5a96d15"
+          "content": "180419938e5b877eaed0637427d6c710407ae02df8f20525fb51b7df1ec78804"
         }
       ],
       "properties": [
@@ -159,6 +159,318 @@
         {
           "name": "dialog:role",
           "value": "original artwork/sound as identified by the owner"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/angry.webp",
+      "name": "frontend/public/stickers/newyear2027/angry.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2061d7186ad38fcb55a25a4b308007512629d201f1d27b8366bb8b1b9f014633"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/cool.webp",
+      "name": "frontend/public/stickers/newyear2027/cool.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "600bc9a172b90515cde95ae15f0df3d46dc6bc6d21c4a51fccf03e7f417616b5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/gift.webp",
+      "name": "frontend/public/stickers/newyear2027/gift.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f06f6d390019888527561dbd65f1f70643887cbe21af6178caf9a2e0c2a1a70f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/laugh.webp",
+      "name": "frontend/public/stickers/newyear2027/laugh.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6e48ba51499f5bda2797871b093f9e03a60e5bff7817b90a082426ee30fbb249"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/love.webp",
+      "name": "frontend/public/stickers/newyear2027/love.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "788936fd2b536303447ad120a13d1366ff9db2b57e5f50f9d65148529fb3e090"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/sad.webp",
+      "name": "frontend/public/stickers/newyear2027/sad.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d09e86324bef5d00c2fa0a04bc9eba379135df36b7e197043dffc64dbe0e0cd9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/shock.webp",
+      "name": "frontend/public/stickers/newyear2027/shock.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a28c85b50d2762fd21f4c725975cdc01d6961d8164d34a64ac179c13da57535"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/sleep.webp",
+      "name": "frontend/public/stickers/newyear2027/sleep.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "68b90f20116019ba4636171be2d636f49ca6969fe51124fc776b7ebf2029ae03"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/think.webp",
+      "name": "frontend/public/stickers/newyear2027/think.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "009ca84f3a311cd25190e0beb84bcfc2ce85870dc76f8da60951eb9e25e75845"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/toast.webp",
+      "name": "frontend/public/stickers/newyear2027/toast.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d65bb4f224843344e73048fc401008a40411cecfb2428edb288bf98ef4b11a3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/tree.webp",
+      "name": "frontend/public/stickers/newyear2027/tree.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0c78a82f6f24a79eed415c697e22504a0a21680a810dfaea3d1fd7cc2b422987"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset:frontend/public/stickers/newyear2027/up.webp",
+      "name": "frontend/public/stickers/newyear2027/up.webp",
+      "licenses": [
+        {
+          "expression": "AGPL-3.0-only"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "91ecf2a0f9c4c73e0627cb77820e279aaab1bfb8e12033b31e1bfd51f5c8ea15"
+        }
+      ],
+      "properties": [
+        {
+          "name": "dialog:notice",
+          "value": "COPYRIGHT.md"
+        },
+        {
+          "name": "dialog:role",
+          "value": "original Cyberraven holiday sticker artwork"
         }
       ]
     },
@@ -583,11 +895,11 @@
       "type": "framework",
       "bom-ref": "external:electron",
       "name": "Electron win32-x64 distribution",
-      "version": "45.8.2",
+      "version": "45.8.3",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3"
+          "content": "ecd177071a451c969516cc945187ea1c9dcd5c95804c852081e8d36a994c7600"
         }
       ],
       "properties": [
@@ -921,18 +1233,18 @@
     },
     {
       "type": "file",
-      "bom-ref": "media-source:DIALOG-0.8-FFMPEG-ELECTRON-45.8.2-SOURCE.zip",
-      "name": "DIALOG-0.8-FFMPEG-ELECTRON-45.8.2-SOURCE.zip",
+      "bom-ref": "media-source:DIALOG-0.8-FFMPEG-ELECTRON-45.8.3-SOURCE.zip",
+      "name": "DIALOG-0.8-FFMPEG-ELECTRON-45.8.3-SOURCE.zip",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f647628ef4096502ce550ce7e32c21b05b99e77d45b45e3ddf3d5530a609cd9c"
+          "content": "d14e6a6a04f3e954a789fef16c0e93f440c4a011621bdb3e50d24f1af13e26bd"
         }
       ],
       "properties": [
         {
           "name": "dialog:file",
-          "value": "compliance/media-source/sources/DIALOG-0.8-FFMPEG-ELECTRON-45.8.2-SOURCE.zip"
+          "value": "compliance/media-source/sources/DIALOG-0.8-FFMPEG-ELECTRON-45.8.3-SOURCE.zip"
         },
         {
           "name": "dialog:role",
@@ -4720,13 +5032,25 @@
       ]
     },
     {
-      "ref": "dialog:source:0.8-auth-guardian",
+      "ref": "dialog:source:0.8-first50",
       "dependsOn": [
         "asset:desktop/assets/dialog-unread.png",
         "asset:desktop/assets/dialog.ico",
         "asset:desktop/assets/dialog.png",
         "asset:desktop/native/ring.wav",
         "asset:frontend/lineStickers.tsx",
+        "asset:frontend/public/stickers/newyear2027/angry.webp",
+        "asset:frontend/public/stickers/newyear2027/cool.webp",
+        "asset:frontend/public/stickers/newyear2027/gift.webp",
+        "asset:frontend/public/stickers/newyear2027/laugh.webp",
+        "asset:frontend/public/stickers/newyear2027/love.webp",
+        "asset:frontend/public/stickers/newyear2027/sad.webp",
+        "asset:frontend/public/stickers/newyear2027/shock.webp",
+        "asset:frontend/public/stickers/newyear2027/sleep.webp",
+        "asset:frontend/public/stickers/newyear2027/think.webp",
+        "asset:frontend/public/stickers/newyear2027/toast.webp",
+        "asset:frontend/public/stickers/newyear2027/tree.webp",
+        "asset:frontend/public/stickers/newyear2027/up.webp",
         "build:go",
         "build:node",
         "build:npm",
@@ -4746,7 +5070,7 @@
         "lock:sdk",
         "lock:web",
         "lock:windows-packaging",
-        "media-source:DIALOG-0.8-FFMPEG-ELECTRON-45.8.2-SOURCE.zip",
+        "media-source:DIALOG-0.8-FFMPEG-ELECTRON-45.8.3-SOURCE.zip",
         "media-source:DIALOG-0.8-OPUS-CHROMIUM-156.0.8078.159-SOURCE.zip",
         "oci:caddy",
         "oci:node",
@@ -5313,7 +5637,7 @@
     {
       "aggregate": "incomplete",
       "assemblies": [
-        "dialog:source:0.8-auth-guardian"
+        "dialog:source:0.8-first50"
       ]
     }
   ]

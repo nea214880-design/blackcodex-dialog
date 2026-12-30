@@ -231,7 +231,7 @@ func TestEyePostgres(t *testing.T) {
 		t.Fatal("group history did not persist")
 	}
 	var v int
-	if e = db.QueryRow("SELECT max(version) FROM dialog_migrations").Scan(&v); e != nil || v != 8 {
+	if e = db.QueryRow("SELECT max(version) FROM dialog_migrations").Scan(&v); e != nil || v != 9 {
 		t.Fatalf("schema %d: %v", v, e)
 	}
 }

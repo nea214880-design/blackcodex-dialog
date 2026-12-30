@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {packs,Sticker,stickerLabel} from './lineStickers';
+import {packs,Sticker,stickerLabel,stickerEmoji} from './lineStickers';
 import './expressions.css';
 export {Sticker,stickerLabel};
 
@@ -272,7 +272,7 @@ function Panel({mode,userId,onEmoji,onSticker,onClose}:PickerProps){
             aria-label={emoji?id:stickerLabel(id)} aria-pressed={emoji?undefined:preview===id}
             title={emoji?index.get(id)?.split(/[a-z]/)[0].trim():stickerLabel(id)}
             onClick={()=>{if(emoji){onEmoji(id);remember(id)}else{P(id);E('')}}}>
-            {emoji?id:<Sticker id={id}/>}
+            {emoji?id:<><Sticker id={id}/>{stickerEmoji(id)&&<span className="xp-sticker-emoji" aria-hidden="true">{stickerEmoji(id)}</span>}</>}
           </button>)}
         </div>
       </section>)}

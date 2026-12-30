@@ -20,13 +20,15 @@ import (
 )
 
 const (
-	authAdmissionLock       int64 = 34172931
-	authRateLock            int64 = 34172932
-	authMailLock            int64 = 34172933
-	authDefaultAccountCap         = 1000
-	authDefaultMailDailyCap       = 50
-	authRateRowCap                = 8192
-	authQueueSize                 = 32
+	authAdmissionLock           int64 = 34172931
+	authRateLock                int64 = 34172932
+	authMailLock                int64 = 34172933
+	authDefaultAccountCap             = 1000
+	authDefaultMailDailyCap           = 50
+	authDefaultMailWindowCap          = 100
+	authDefaultMailResetReserve       = 20
+	authRateRowCap                    = 8192
+	authQueueSize                     = 32
 )
 
 type authIssue struct {
@@ -39,11 +41,12 @@ type authDelivery struct {
 	reservation        int64
 }
 type authState struct {
-	sender                               mailSender
-	requests                             chan authIssue
-	deliveries                           chan authDelivery
-	deliverySlots                        chan struct{}
-	accountCap, pendingCap, mailDailyCap int
+	sender                 mailSender
+	requests               chan authIssue
+	deliveries             chan authDelivery
+	deliverySlots          chan struct{}
+	accountCap, pendingCap int
+	mailQuota              authMailQuota
 }
 
 func boundedAuthEnv(name string, fallback, max int) (int, error) {
@@ -70,13 +73,17 @@ func (s *server) startAuthFlows(ctx context.Context, sender mailSender, accountC
 	if accountCap < 1 || accountCap > 100000 {
 		panic("invalid auth account cap")
 	}
-	daily := s.authDailyMailCap
-	if daily == 0 {
-		daily = authDefaultMailDailyCap
+	quota := s.authQuota
+	if quota == nil {
+		quota = &authMailQuota{authDefaultMailDailyCap, authDefaultMailWindowCap, authDefaultMailResetReserve}
 	}
-	f := &authState{sender: sender, accountCap: accountCap, pendingCap: min(512, accountCap), mailDailyCap: daily, requests: make(chan authIssue, authQueueSize), deliveries: make(chan authDelivery, authQueueSize), deliverySlots: make(chan struct{}, authQueueSize)}
+	if !quota.valid() {
+		panic("invalid auth mail quota")
+	}
+	f := &authState{sender: sender, accountCap: accountCap, pendingCap: min(512, accountCap), mailQuota: *quota, requests: make(chan authIssue, authQueueSize), deliveries: make(chan authDelivery, authQueueSize), deliverySlots: make(chan struct{}, authQueueSize)}
 	s.authFlow = f
 	s.authRateSlots = make(chan struct{}, 3)
+	s.betaReadSlots = make(chan struct{}, 2)
 	for i := 0; i < 2; i++ {
 		go s.authIssueWorker(ctx, f)
 	}
@@ -92,7 +99,7 @@ func (s *server) authJanitor(ctx context.Context) {
 			return
 		case <-t.C:
 			c, cancel := context.WithTimeout(ctx, 10*time.Second)
-			for _, q := range []string{"DELETE FROM pending_registrations WHERE expires<=clock_timestamp()", "DELETE FROM password_reset_tokens WHERE expires<=clock_timestamp()", "DELETE FROM auth_rate_limits WHERE expires<=clock_timestamp()", "DELETE FROM auth_mail_attempts WHERE attempted_at<=clock_timestamp()-interval '24 hours'"} {
+			for _, q := range []string{"DELETE FROM pending_registrations WHERE expires<=clock_timestamp()", "DELETE FROM password_reset_tokens WHERE expires<=clock_timestamp()", "DELETE FROM auth_rate_limits WHERE expires<=clock_timestamp()", "DELETE FROM auth_mail_attempts WHERE attempted_at<=clock_timestamp()-interval '744 hours'"} {
 				if _, e := s.db.ExecContext(c, q); e != nil && c.Err() == nil {
 					log.Print("auth expiry cleanup pending")
 				}
@@ -313,6 +320,9 @@ func (s *server) register(w http.ResponseWriter, r *http.Request) {
 		authUnavailable(w)
 		return
 	}
+	if !s.betaReady(w, r, true) {
+		return
+	}
 	if !s.authRate(w, r, "register", u.Email, u.Username, nil) || !s.limitAuthWork(w) {
 		return
 	}
@@ -330,8 +340,7 @@ func (s *server) register(w http.ResponseWriter, r *http.Request) {
 func (s *server) authAddressRequest(kind string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var queuedAt time.Time
-		if kind == "resend" && !s.registration.open() {
-			registrationClosed(w)
+		if kind == "resend" && !s.betaReady(w, r, true) {
 			return
 		}
 		var in struct{ Email string }
@@ -405,7 +414,7 @@ func (s *server) deliverAuthMail(ctx context.Context, f *authState, d authDelive
 	var current bool
 	var q string
 	if d.kind == "verify" {
-		q = "SELECT EXISTS(SELECT 1 FROM pending_registrations WHERE email=$1 AND token_digest=$2 AND token_expires>clock_timestamp() AND expires>clock_timestamp())"
+		q = "SELECT EXISTS(SELECT 1 FROM pending_registrations WHERE email=$1 AND token_digest=$2 AND token_expires>clock_timestamp() AND expires>clock_timestamp()) AND (" + betaRoom + ")"
 	}
 	if d.kind == "reset" {
 		q = "SELECT EXISTS(SELECT 1 FROM password_reset_tokens p JOIN users u ON u.id=p.account WHERE u.email=$1 AND u.email_verification_state='verified' AND p.token_digest=$2 AND p.expires>clock_timestamp())"
@@ -425,7 +434,7 @@ func (s *server) deliverAuthMail(ctx context.Context, f *authState, d authDelive
 		return
 	}
 	var one int
-	if e = tx.QueryRowContext(c, "UPDATE auth_mail_attempts SET claimed=true,attempted_at=clock_timestamp() WHERE id=$1 AND NOT claimed AND attempted_at>clock_timestamp()-interval '24 hours' RETURNING 1", d.reservation).Scan(&one); e != nil {
+	if e = tx.QueryRowContext(c, "UPDATE auth_mail_attempts SET claimed=true,attempted_at=clock_timestamp() WHERE id=$1 AND purpose=$2 AND NOT claimed AND attempted_at>clock_timestamp()-interval '24 hours' RETURNING 1", d.reservation, d.kind).Scan(&one); e != nil {
 		return
 	}
 	if e = tx.Commit(); e != nil {
@@ -441,41 +450,6 @@ func (s *server) deliverAuthMail(ctx context.Context, f *authState, d authDelive
 	}
 }
 
-// Called in the same transaction as issuing/replacing the token. If daily
-// quota is exhausted the caller rolls back, retaining any still-valid link.
-func reserveAuthMailTx(ctx context.Context, tx *sql.Tx, cap int) (int64, error) {
-	if cap < 1 || cap > 1000 {
-		return 0, errors.New("invalid mail cap")
-	}
-	if _, e := tx.ExecContext(ctx, "SELECT pg_advisory_xact_lock($1)", authMailLock); e != nil {
-		return 0, e
-	}
-	if _, e := tx.ExecContext(ctx, "DELETE FROM auth_mail_attempts WHERE attempted_at<=clock_timestamp()-interval '24 hours'"); e != nil {
-		return 0, e
-	}
-	var n int
-	if e := tx.QueryRowContext(ctx, "SELECT count(*) FROM auth_mail_attempts").Scan(&n); e != nil {
-		return 0, e
-	}
-	if n >= cap {
-		return 0, nil
-	}
-	var id int64
-	e := tx.QueryRowContext(ctx, "INSERT INTO auth_mail_attempts DEFAULT VALUES RETURNING id").Scan(&id)
-	return id, e
-}
-func (s *server) reserveAuthMail(ctx context.Context, cap int) (bool, error) {
-	tx, e := s.db.BeginTx(ctx, nil)
-	if e != nil {
-		return false, e
-	}
-	defer tx.Rollback()
-	id, e := reserveAuthMailTx(ctx, tx, cap)
-	if e != nil {
-		return false, e
-	}
-	return id != 0, tx.Commit()
-}
 func (s *server) issueAuthToken(ctx context.Context, f *authState, j authIssue) (authDelivery, error) {
 	var none authDelivery
 	if f.sender == nil {
@@ -515,7 +489,7 @@ func (s *server) issueAuthToken(ctx context.Context, f *authState, j authIssue) 
 		if e != nil {
 			return none, e
 		}
-		reservation, e := reserveAuthMailTx(ctx, tx, f.mailDailyCap)
+		reservation, e := reserveAuthMailTx(ctx, tx, f.mailQuota, "reset")
 		if e != nil || reservation == 0 {
 			return none, e
 		}
@@ -534,6 +508,10 @@ func (s *server) issueAuthToken(ctx context.Context, f *authState, j authIssue) 
 		return none, e
 	}
 	if _, e = tx.ExecContext(ctx, "DELETE FROM pending_registrations WHERE expires<=clock_timestamp()"); e != nil {
+		return none, e
+	}
+	var room bool
+	if e = tx.QueryRowContext(ctx, betaRoom).Scan(&room); e != nil || !room {
 		return none, e
 	}
 	var count int
@@ -572,7 +550,7 @@ func (s *server) issueAuthToken(ctx context.Context, f *authState, j authIssue) 
 			return none, e
 		}
 	}
-	reservation, e := reserveAuthMailTx(ctx, tx, f.mailDailyCap)
+	reservation, e := reserveAuthMailTx(ctx, tx, f.mailQuota, "verify")
 	if e != nil || reservation == 0 {
 		return none, e
 	}
@@ -588,8 +566,7 @@ func (s *server) issueAuthToken(ctx context.Context, f *authState, j authIssue) 
 type mailLinkInput struct{ Token, Password string }
 
 func (s *server) verifyEmail(w http.ResponseWriter, r *http.Request) {
-	if !s.registration.open() {
-		registrationClosed(w)
+	if !s.betaReady(w, r, false) {
 		return
 	}
 	var in mailLinkInput
@@ -650,6 +627,14 @@ func (s *server) verifyEmail(w http.ResponseWriter, r *http.Request) {
 	}
 	if n >= cap {
 		registrationClosed(w)
+		return
+	}
+	claimed, e := claimBetaSeat(ctx, tx)
+	if !cleanAuthError(w, e) {
+		return
+	}
+	if !claimed {
+		betaFull(w)
 		return
 	}
 	var uid int64

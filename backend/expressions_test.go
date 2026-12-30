@@ -10,8 +10,16 @@ import (
 )
 
 func TestCatalogueAndVariants(t *testing.T) {
-	if len(stickers) != 12 || !stickers["line-hello"] || len(strings.Fields(emojiSet)) != 182 {
+	if len(stickers) != 24 || !stickers["line-hello"] || len(strings.Fields(emojiSet)) != 182 {
 		t.Fatal("catalogue mismatch")
+	}
+	for _, id := range []string{"line-ravenup", "line-ravenlove", "line-ravenangry", "line-ravensad", "line-raventhink", "line-ravencool", "line-ravenlaugh", "line-ravenshock", "line-ravensleep", "line-ravengift", "line-raventree", "line-raventoast"} {
+		if !stickers[id] {
+			t.Fatalf("missing sticker: %s", id)
+		}
+	}
+	if stickers["line-ravenunknown"] || stickers["../x"] {
+		t.Fatal("unexpected sticker accepted")
 	}
 	for _, emoji := range []string{"👍", "❤️", "😂", "😮", "😢", "🎉", "👍🏾", "👩‍💻", "🇷🇺", "👨‍👩‍👧‍👦"} {
 		if reactionEmoji[emoji] != emoji {
