@@ -1,0 +1,11 @@
+{
+  "name": "github.com/prometheus/client_model",
+  "version": "v0.6.3",
+  "h1": "h1:O0jaTVAYNxTHYInEPFJt5I3+sN8zqBtVMPTB1qyxiEo=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "6c79faa15168885fb88a316ae0df18f486deafddefdc16826cdc56dfbd421e24"
+  },
+  "license": "Apache-2.0"
+}

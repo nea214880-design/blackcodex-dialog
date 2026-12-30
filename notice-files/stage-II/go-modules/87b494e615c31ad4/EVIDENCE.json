@@ -1,0 +1,10 @@
+{
+  "name": "go.uber.org/zap/exp",
+  "version": "v0.3.0",
+  "h1": "h1:6JYzdifzYkGmTdRR59oYH+Ng7k49H9qVpWwNSsGJj3U=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c2b97b3281be272711909076c8402499b4b5a3216196af47a25b1d3674d86152"
+  },
+  "license": "MIT"
+}

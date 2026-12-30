@@ -1,0 +1,10 @@
+{
+  "name": "github.com/elliotchance/orderedmap/v3",
+  "version": "v3.1.1",
+  "h1": "h1:eV7lfZ5fVL8d36b8Wogqi/eqm7R/kZcftA9Yiyj+63M=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "45245e9969777b5d9e6e09588087e985b8209117ecbf0e4d04080cfc36762e99"
+  },
+  "license": "MIT"
+}

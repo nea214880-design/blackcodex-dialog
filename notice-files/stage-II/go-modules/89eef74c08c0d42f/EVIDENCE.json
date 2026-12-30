@@ -1,0 +1,11 @@
+{
+  "name": "github.com/antlr4-go/antlr/v4",
+  "version": "v4.13.1",
+  "h1": "h1:SqQKkuVZ+zWkMMNkjy5FZe5mr5WURWnlpmOuzYWrPrQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "683fcd416d83b64781e229a3c2a598462fbf55c5c9fea54be244766b22c033cf"
+  },
+  "license": "BSD-3-Clause",
+  "classificationNote": "Top-level LICENSE inspected separately, including variant text; does not determine every subcomponent."
+}

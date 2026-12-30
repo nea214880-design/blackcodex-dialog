@@ -1,0 +1,3 @@
+Synthetic local fixture screenshots from the accepted 0.7 Calligraph and image-hotfix QA (not production). The Vite-only update was byte-identical before the later 0.8 distribution-metadata adjustment. These screenshots illustrate the retained UI design and image hotfix; they are not a new screenshot of every 0.8 screen or native Windows acceptance.
+
+The four `auth-*.png` screenshots are from the accepted Gatekeeper AUTH UI fixture (Chromium, 28 December 2026; synthetic/mock API, not production). They illustrate the current visual design, not actual external email or native Windows acceptance.

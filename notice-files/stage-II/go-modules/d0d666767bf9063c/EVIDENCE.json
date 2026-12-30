@@ -1,0 +1,10 @@
+{
+  "name": "github.com/google/uuid",
+  "version": "v1.6.0",
+  "h1": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d"
+  },
+  "license": "BSD-3-Clause"
+}

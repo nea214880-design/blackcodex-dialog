@@ -1,0 +1,10 @@
+{
+  "name": "github.com/smallstep/cli-utils",
+  "version": "v0.12.2",
+  "h1": "h1:lGzM9PJrH/qawbzMC/s2SvgLdJPKDWKwKzx9doCVO+k=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "33431c2ec626405f633ec9ee4bf169f6ec49a4ee39b2dd9a5cc0cd5478d8266a"
+  },
+  "license": "Apache-2.0"
+}

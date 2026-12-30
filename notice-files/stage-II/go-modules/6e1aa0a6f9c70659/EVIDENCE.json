@@ -1,0 +1,10 @@
+{
+  "name": "github.com/felixge/httpsnoop",
+  "version": "v1.1.0",
+  "h1": "h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.txt": "8108e14b5cb2b6bcd51583d3849ef0c2b5c4de61758256c20308bc70d1775dbb"
+  },
+  "license": "MIT"
+}

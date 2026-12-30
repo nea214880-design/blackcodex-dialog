@@ -1,0 +1,10 @@
+{
+  "name": "github.com/russross/blackfriday/v2",
+  "version": "v2.1.0",
+  "h1": "h1:JIOH55/0cWyOuilr9/qlrm0BSXldqnqwMsf35Ld67mk=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.txt": "75e1ca97a84a9da6051dee0114333388216f2c4a5a028296b882ff3d57274735"
+  },
+  "license": "BSD-2-Clause"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/rs/xid",
+  "version": "v1.6.0",
+  "h1": "h1:fV591PaemRlL6JfRxGDEPl69wICngIQ3shQtzfy2gxU=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c480873f0ff2b7e2c539bdd84fb4da4178d8d02479c94924f7bffeafb7add358"
+  },
+  "license": "MIT"
+}

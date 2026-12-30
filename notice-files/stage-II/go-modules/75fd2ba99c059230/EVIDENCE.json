@@ -1,0 +1,10 @@
+{
+  "name": "github.com/go-logr/logr",
+  "version": "v1.4.4",
+  "h1": "h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  "license": "Apache-2.0"
+}

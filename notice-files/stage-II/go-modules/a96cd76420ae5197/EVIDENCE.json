@@ -1,0 +1,10 @@
+{
+  "name": "github.com/cenkalti/backoff/v5",
+  "version": "v5.0.3",
+  "h1": "h1:ZN+IMa753KfX5hd8vVaMixjnqRZ3y8CuJKRKj1xcsSM=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "5c0476add4c38b55d0ed5ac11b85e00c38f26e1caee20dfe3ab58190103d1fbc"
+  },
+  "license": "MIT"
+}

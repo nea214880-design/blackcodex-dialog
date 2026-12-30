@@ -1,0 +1,10 @@
+{
+  "name": "github.com/huandu/xstrings",
+  "version": "v1.6.1",
+  "h1": "h1:yYdKSd6Sjv3fNZt9BDjl1FDsPNfQEaYi19L5LzK2JKs=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "d298ca9d57c94e16547637f1d7122481ecdb83932c9b901fac349c4c382b82eb"
+  },
+  "license": "MIT"
+}

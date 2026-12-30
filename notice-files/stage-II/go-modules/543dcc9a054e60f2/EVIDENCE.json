@@ -1,0 +1,10 @@
+{
+  "name": "cloud.google.com/go/compute/metadata",
+  "version": "v0.9.1",
+  "h1": "h1:CTE1OWBQ0vnF5uHwdFAQJvMQ0Fi/KRcqqKTo9V0F8Ik=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "license": "Apache-2.0"
+}

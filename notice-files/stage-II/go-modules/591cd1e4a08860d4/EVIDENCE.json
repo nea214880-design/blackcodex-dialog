@@ -1,0 +1,10 @@
+{
+  "name": "github.com/shurcooL/sanitized_anchor_name",
+  "version": "v1.0.0",
+  "h1": "h1:PdmoCO6wvbs+7yrJyMORt4/BmY5IYyJwS/kOiWx8mHo=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c8024e31c1de453fea90f22a221968835cc7af9d520274a2576c9ec9976055b0"
+  },
+  "license": "MIT"
+}

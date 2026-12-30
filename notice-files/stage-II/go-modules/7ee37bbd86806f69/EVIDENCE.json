@@ -1,0 +1,10 @@
+{
+  "name": "github.com/benbjohnson/clock",
+  "version": "v1.3.5",
+  "h1": "h1:VvXlSJBzZpA/zum6Sj74hxwYI2DIxRWuNIoXAzHZz5o=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "4a45268602cb0bb14943ff51689dbd1e4c87acd13b9cd3842a7e3de4c4b27f03"
+  },
+  "license": "MIT"
+}

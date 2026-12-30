@@ -1,0 +1,10 @@
+{
+  "name": "github.com/shopspring/decimal",
+  "version": "v1.4.0",
+  "h1": "h1:bxl37RwXBklmTi0C79JfXCEBD1cqqHt0bbgBAGFp81k=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "b92ba0f6ee02f2309628bfdadb123668a17c016e475ba477b857d33470d9d625"
+  },
+  "license": "MIT"
+}

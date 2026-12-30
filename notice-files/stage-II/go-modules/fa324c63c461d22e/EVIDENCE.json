@@ -1,0 +1,11 @@
+{
+  "name": "github.com/prometheus/common",
+  "version": "v0.71.0",
+  "h1": "h1:9KDAKb7Mj3HEVKyFCK6Dc/HIwlBzZIN2l7/lrHl3KK8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "600244c8052c8c1d307043fafacbc83b429c171dd8e08f5a537c0a54014585ee"
+  },
+  "license": "Apache-2.0"
+}

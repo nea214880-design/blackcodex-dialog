@@ -1,0 +1,10 @@
+{
+  "name": "github.com/googleapis/gax-go/v2",
+  "version": "v2.25.0",
+  "h1": "h1:77gyzCOrTyzPKfzGZJG/V5DO4/Kuamek8W+cYJQ4U8k=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "b95218cd9607855a6536384c0262922b30a0c2bf56e4ced790240f3a3bac4722"
+  },
+  "license": "BSD-3-Clause"
+}

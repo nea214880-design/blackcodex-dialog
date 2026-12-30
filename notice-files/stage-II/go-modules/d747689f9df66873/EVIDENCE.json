@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pion/dtls/v4",
+  "version": "v4.0.2",
+  "h1": "h1:BOUlZEl/AOvKMQlnC0VWvh8LHQznTs0ziBfwLaywOxU=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "6483daf6c8aa2c8192528e60be098aa82dd18f6d7b96dc8246f4f7c3333fbf3f"
+  },
+  "license": "MIT"
+}

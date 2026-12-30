@@ -1,0 +1,10 @@
+{
+  "name": "github.com/spf13/cobra",
+  "version": "v1.10.2",
+  "h1": "h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.txt": "5e3400b93bbb099e83e52bab885e7441750673c21f97988ca3f1240639b63283"
+  },
+  "license": "Apache-2.0"
+}

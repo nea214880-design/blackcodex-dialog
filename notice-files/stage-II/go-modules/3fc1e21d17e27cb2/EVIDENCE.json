@@ -1,0 +1,10 @@
+{
+  "name": "github.com/gammazero/workerpool",
+  "version": "v1.3.0",
+  "h1": "h1:TD/xAtP7MXbBoFyBGV4lj3LlWBi6P0wOcyRFvWqIx0g=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "93639b0f60ff041142b3dd2a41bb45bf81e44bb5b11525f05f26af823de2a2db"
+  },
+  "license": "MIT"
+}

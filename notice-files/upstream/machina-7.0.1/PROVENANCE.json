@@ -1,0 +1,11 @@
+{
+  "name": "machina",
+  "version": "7.0.1",
+  "tarball": "https://registry.npmjs.org/machina/-/machina-7.0.1.tgz",
+  "sha256": "1c6fcd310cc5ebed8bc951cd84c2ddcfc6509d8d4cb012b23620f31203808086",
+  "integrity": "sha512-0Xkgs8NeBvO2hW6bjJT8ewLWrMfh1haMPstaghpASWjXkLjRhtDiaJG1Kb7mslaOHxZYxpH7PIjpmirRVYbMMA==",
+  "declared_license": "MIT",
+  "notices": [
+    "package/LICENSE"
+  ]
+}

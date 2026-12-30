@@ -1,0 +1,10 @@
+{
+  "name": "github.com/grpc-ecosystem/grpc-gateway/v2",
+  "version": "v2.30.0",
+  "h1": "h1:/Tnpcb2E0Pz/tN9s3bfEY2Q8ePCEX9iuS+cneUwncnw=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "a15b1d1b168954c92ff7fb1620382418f7c72f4f4d251ee791d1098ad68ab0c4"
+  },
+  "license": "BSD-3-Clause"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mdlayher/netlink",
+  "version": "v1.11.2",
+  "h1": "h1:HKh2jqe+omdSWcQ88nrT7INE61B0NXfiSPFdgL4YbNI=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.md": "756eb71e459f59a9d187b8f6d09181157f8a5fb2b1d30ca359e1d7f35f91cb9d"
+  },
+  "license": "MIT"
+}

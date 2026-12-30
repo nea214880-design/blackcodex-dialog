@@ -1,0 +1,10 @@
+{
+  "name": "github.com/spf13/pflag",
+  "version": "v1.0.10",
+  "h1": "h1:4EBh2KAYBwaONj6b2Ye1GiHfwjqyROoF4RwYO+vPwFk=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "b8514c577c1c4b46cee454d5a882b15fa411e72c5bd7f801f241591789fce61a"
+  },
+  "license": "BSD-3-Clause"
+}

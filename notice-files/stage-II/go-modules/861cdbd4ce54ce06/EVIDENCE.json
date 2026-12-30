@@ -1,0 +1,11 @@
+{
+  "name": "github.com/ua-parser/uap-go",
+  "version": "v0.0.0-20261028195011-4cb30e998c4c",
+  "h1": "h1:rmrcmINH926KiFjNwWA7ae2XCxtGa8RurT8lXhO7iBQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "0c6f6cd66573dd12f68c71bffca774e58087c3c9168aed0eabf0a5ae10d3800f"
+  },
+  "license": "Apache-2.0",
+  "classificationNote": "Top-level LICENSE inspected separately, including variant text; does not determine every subcomponent."
+}

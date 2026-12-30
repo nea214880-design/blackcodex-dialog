@@ -1,0 +1,11 @@
+{
+  "name": "golang.org/x/net",
+  "version": "v0.63.0",
+  "h1": "h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "PATENTS": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+  },
+  "license": "BSD-3-Clause"
+}

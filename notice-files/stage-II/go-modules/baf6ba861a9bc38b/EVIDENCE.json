@@ -1,0 +1,10 @@
+{
+  "name": "github.com/fatih/color",
+  "version": "v1.19.0",
+  "h1": "h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.md": "de95ed802d2f90e3c72cb3c9a927cca5f2aec234a3ef1250232db0f8178b2d93"
+  },
+  "license": "MIT"
+}

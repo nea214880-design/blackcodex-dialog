@@ -1,0 +1,10 @@
+{
+  "name": "github.com/hashicorp/go-version",
+  "version": "v1.9.0",
+  "h1": "h1:CeOIz6k+LoN3qX9Z0tyQrPtiB1DFYRPfCIBtaXPSCnA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "b31266a0a4ade23e6c0cb5a6ae1c7933b390f30b80550a715579989639b4f55e"
+  },
+  "license": "MPL-2.0"
+}

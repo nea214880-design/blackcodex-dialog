@@ -1,0 +1,10 @@
+{
+  "name": "github.com/alecthomas/chroma/v2",
+  "version": "v2.27.0",
+  "h1": "h1:FodwmyOBgJULFYmDqibcp9pvfDLWdtPRh9v/r5BXYZs=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "COPYING": "13654b052f885cb3fa47d7343e13975d9c8a64c3bcd84993c35d5eb01f22b23f"
+  },
+  "license": "MIT"
+}

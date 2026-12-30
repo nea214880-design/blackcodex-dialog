@@ -1,0 +1,10 @@
+{
+  "name": "github.com/nyaruka/phonenumbers",
+  "version": "v1.8.1",
+  "h1": "h1:2K9YMQuv1dCGqjjzB1DwmdCe89khT4KPBQb2CxAMMlU=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "cc9543e50b5556860af2ecfcc065d3f2fa2552a2e3640cbd410bb6f06646e03f"
+  },
+  "license": "MIT"
+}

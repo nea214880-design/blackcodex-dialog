@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mitchellh/reflectwalk",
+  "version": "v1.0.2",
+  "h1": "h1:G2LzWKi524PWgd3mLHV8Y5k7s6XUvT0Gef6zxSIeXaQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "22adc4abdece712a737573672f082fd61ac2b21df878efb87ffcff4354a07f26"
+  },
+  "license": "MIT"
+}

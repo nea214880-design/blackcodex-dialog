@@ -1,0 +1,10 @@
+{
+  "name": "github.com/smallstep/scep",
+  "version": "v0.0.0-20260331191114-261f960a40d1",
+  "h1": "h1:lpXBkQKj1rT1oGX/2idvt8xbrOrnoQxH/+CjoeMxs9E=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "6a0d712ff4c257b13183759363dce13459da5b6cd938b082c2401c02914ca4c6"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/hashicorp/go-retryablehttp",
+  "version": "v0.7.8",
+  "h1": "h1:ylXZWnqa7Lhqpk0L1P1LzDtGcCR0rPVUrx/c8Unxc48=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "d6b1a865f1c8c697d343bd4e0ce61025f91898486a1f00d727f32e8644af77d3"
+  },
+  "license": "MPL-2.0"
+}

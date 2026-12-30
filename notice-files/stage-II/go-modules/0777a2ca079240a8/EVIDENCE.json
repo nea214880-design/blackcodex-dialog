@@ -1,0 +1,10 @@
+{
+  "name": "buf.build/go/protovalidate",
+  "version": "v1.4.0",
+  "h1": "h1:UjLrYbt5VX7+TMOs2+pG5FhZhIG1mSfK4EIopbb4LcM=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "ab870089234b247d1f41828bf8f39a7dbb7171277f81a56e69b474dc2fe51098"
+  },
+  "license": "Apache-2.0"
+}

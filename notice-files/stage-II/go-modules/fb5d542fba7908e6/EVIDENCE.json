@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pion/datachannel",
+  "version": "v1.6.4",
+  "h1": "h1:yFynqnFQ2Z+R01+kJmcU6SAMemRst972ZjKJVtb8/4Y=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "6483daf6c8aa2c8192528e60be098aa82dd18f6d7b96dc8246f4f7c3333fbf3f"
+  },
+  "license": "MIT"
+}

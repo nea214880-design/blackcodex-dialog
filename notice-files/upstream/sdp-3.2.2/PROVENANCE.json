@@ -1,0 +1,11 @@
+{
+  "name": "sdp",
+  "version": "3.2.2",
+  "tarball": "https://registry.npmjs.org/sdp/-/sdp-3.2.2.tgz",
+  "sha256": "16cb5b3ad5428756234c5d9e2e685fa1f7b0f2e63eb6304344944299920311f4",
+  "integrity": "sha512-xZocWwfyp4hkbN4hLWxMjmv2Q8aNa9MhmOZ7L9aCZPT+dZsgRr6wZRrSYE3HTdyk/2pZKPSgqI7ns7Een1xMSA==",
+  "declared_license": "MIT",
+  "notices": [
+    "package/LICENSE"
+  ]
+}

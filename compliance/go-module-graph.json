@@ -1,0 +1,15 @@
+{
+  "inputs": {
+    "backend/go.mod": "0b0a5d72e11798a69807b03529840772d3f30218bc204fc019aac14d330dffa0",
+    "backend/go.sum": "4b1f5e0bd6a6054992407cfe1866b5465cb78e69fa0292423c181926a30f2429"
+  },
+  "selected_modules": {
+    "github.com/gorilla/websocket": "v1.5.3",
+    "github.com/lib/pq": "v1.12.3",
+    "golang.org/x/crypto": "v0.60.0",
+    "golang.org/x/net": "v0.63.0",
+    "golang.org/x/sys": "v0.50.0",
+    "golang.org/x/term": "v0.48.0",
+    "golang.org/x/text": "v0.44.0"
+  }
+}

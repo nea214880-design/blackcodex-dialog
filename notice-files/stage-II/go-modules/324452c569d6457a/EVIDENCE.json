@@ -1,0 +1,10 @@
+{
+  "name": "github.com/olekukonko/errors",
+  "version": "v1.3.0",
+  "h1": "h1:teJvgLGUEqMzBUms+Dj3/3szNqCG/Jdw9iDbum8fR6U=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "6b2a3fd39696e823479c310d353d30ba32d3c3de7c975c6b5d0718b989082099"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,86 @@
+/* СТРАЖ ВРАТ — scoped auth panel only. Shared Calligraph typography/tokens remain unchanged. */
+:root .auth-gate{
+ width:min(896px,calc(100% - 40px));
+ grid-template-columns:minmax(246px,.9fr) minmax(0,1.1fr);
+ box-shadow:0 16px 54px #10192d13;
+}
+:root .auth-gate .line-auth-cover{
+ min-height:420px;justify-content:center;position:relative;overflow:hidden;
+ padding:clamp(25px,4vw,47px);gap:30px;border:0;
+ background:radial-gradient(ellipse at 120% 8%,#364c7130 0,transparent 58%),linear-gradient(145deg,#17263e,#151d2b 82%);
+}
+:root .auth-gate .line-auth-cover::after{
+ content:"";position:absolute;inset:auto -12% -42px auto;width:70%;height:160px;transform:rotate(-30deg);
+ border:1px solid #6f98dc20;border-radius:26px;pointer-events:none;
+}
+.auth-cover-brand{display:flex;align-items:center;gap:14px;min-width:0}
+:root .auth-gate .line-auth-mark{width:63px;flex-shrink:0;border-color:#7896c55e;background:#6284ba12;border-radius:15px}
+:root .auth-gate .auth-cover-brand strong{font-size:25px;line-height:1.04;margin-top:3px}
+:root .auth-gate .line-auth-cover small{font-size:12px}
+:root .auth-gate .auth-cover-message strong{font-size:23px;letter-spacing:normal;font-weight:600;line-height:1.28;margin:0 0 7px}
+.auth-cover-message p{color:#a7b9d4;font-size:13px;line-height:1.55}
+.auth-cover-rule{height:2px;width:42px;border-radius:2px;background:#83adf6}
+:root .auth-gate .line-auth-main{padding:clamp(19px,3.8vw,42px)}
+:root .auth-gate .brand{margin-bottom:20px}
+:root .auth-gate h1{font-size:24px;line-height:1.25;margin:0 0 6px}
+:root .auth-gate .line-auth-intro{line-height:1.5;margin-bottom:16px}
+:root .auth-gate .auth-fields{min-width:0;border:0;margin:0;padding:0}
+:root .auth-gate form label{display:flex;gap:4px;margin:12px 0}
+:root .auth-gate form input{min-height:44px}
+.auth-password-field{margin:12px 0}
+.auth-password-caption{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+:root .auth-gate form .auth-password-caption label{margin:0;display:block}
+.auth-password-wrap{position:relative;min-width:0}
+:root .auth-gate .auth-password-wrap input{padding-right:46px;width:100%;margin:0}
+:root .auth-gate form .auth-password-toggle{
+ position:absolute;right:4px;top:3px;bottom:3px;width:37px;min-height:0;margin:0;padding:6px;
+ color:var(--mut);background:transparent
+}
+:root .auth-gate form .auth-password-toggle:hover{background:var(--tint);color:var(--fg)}
+:root .auth-gate form .auth-forgot-link{min-height:28px;width:auto;margin:0;padding:3px 4px;font-size:13px;white-space:nowrap;line-height:1.3}
+:root .auth-gate .auth-fields>.line-button.primary{margin-top:13px;min-height:44px;white-space:normal;width:100%}
+:root .auth-gate .auth-navigation{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:10px 0 0}
+:root .auth-gate .auth-navigation .line-auth-switch{margin:0;padding:7px 0;white-space:normal;min-height:32px;text-align:left;justify-content:flex-start;line-height:1.35}
+:root .auth-gate .auth-navigation .auth-nav-primary{font-weight:600}
+:root .auth-gate .auth-navigation button:hover,:root .auth-gate form .auth-forgot-link:hover{background:transparent;text-decoration:underline}
+:root .auth-gate .dialog-distribution{margin-top:9px}
+:root .auth-gate .auth-legal{
+ display:flex;flex-wrap:wrap;column-gap:13px;row-gap:5px;margin-top:19px;padding-top:13px;
+ border-top:1px solid var(--line);font-size:12px;line-height:1.4
+}
+.auth-gate .auth-legal a{color:var(--mut);text-decoration:underline;text-underline-offset:2px}
+.auth-gate .auth-legal a:hover{color:var(--accent)}
+.auth-gate .auth-legal a:focus-visible{outline:2px solid var(--line-focus);outline-offset:3px;border-radius:2px}
+:root .auth-gate .auth-help,.auth-gate .auth-loading{font-size:12px;color:var(--mut);line-height:1.45}
+:root .auth-gate .auth-error{margin:12px 0 4px;line-height:1.5;overflow-wrap:anywhere}
+.auth-gate .auth-state-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;color:var(--line-status);background:var(--tint);font-size:19px;margin:1px 0 6px}
+.auth-gate[data-mode=invalid] .auth-state-mark{color:var(--line-danger)}
+@media(max-width:610px){
+ :root .auth-gate{width:min(418px,calc(100% - 24px));display:block}
+ :root .auth-gate .line-auth-cover{display:none}
+ :root .auth-gate .line-auth-main{padding:20px}
+ :root .auth-gate form input{font-size:16px}
+}
+@media(max-width:360px){:root .auth-gate .line-auth-main{padding:16px}}
+@media(max-height:570px){
+ :root .auth-gate[data-mode=register] .line-auth-main{padding-block:14px}
+ :root .auth-gate .brand{margin-bottom:11px}
+ :root .auth-gate[data-mode=register] .auth-password-field{margin:7px 0}
+ :root .auth-gate[data-mode=register] form input{min-height:38px}
+ :root .auth-gate .auth-legal{margin-top:11px;padding-top:9px}
+}
+/* Explicitly override the legacy full-width blue form-button and app-wide footer rules. */
+:root .auth-gate form label{display:flex;flex-direction:column;align-items:stretch;width:100%;margin-inline:0}
+:root .auth-gate form .auth-password-caption label{display:block;width:auto;flex:1}
+:root .auth-gate form .auth-forgot-link{background:transparent;color:var(--accent)}
+:root .auth-gate form .auth-forgot-link:focus-visible{outline:2px solid var(--line-focus);outline-offset:0}
+:root .auth-gate .auth-legal{height:auto;min-height:0;align-items:flex-start;justify-content:flex-start;background:transparent;color:var(--mut);padding:13px 0 0}
+@media(max-width:610px){
+ :root .auth-gate[data-mode=register] .line-auth-main{padding:17px}
+ :root .auth-gate[data-mode=register] .brand{margin-bottom:13px}
+ :root .auth-gate[data-mode=register] .line-auth-intro{margin-bottom:9px}
+ :root .auth-gate[data-mode=register] form label,:root .auth-gate[data-mode=register] .auth-password-field{margin-block:8px}
+ :root .auth-gate[data-mode=register] .auth-password-caption label{margin:0}
+ :root .auth-gate[data-mode=register] .auth-navigation{margin-top:7px;gap:0}
+ :root .auth-gate[data-mode=register] .auth-legal{margin-top:12px;padding-top:10px}
+}

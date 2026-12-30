@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mitchellh/go-ps",
+  "version": "v1.0.0",
+  "h1": "h1:i6ampVEEF4wQFF+bkYfwYgY+F/uYJDktmvLPf7qIgjc=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.md": "3c377fad2e5ae1d7081c7c2f16da867a87cca1d1f5f1aa7ed0b8a16bb553142a"
+  },
+  "license": "MIT"
+}

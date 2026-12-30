@@ -1,0 +1,10 @@
+{
+  "name": "github.com/beorn7/perks",
+  "version": "v1.0.1",
+  "h1": "h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "0db7c9ebb3717e526f34f87dd1ee8bc77d36846e29cb0cec9246f7138fbe962b"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+name: Feature request
+description: Propose a concrete improvement.
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: User need and proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and tradeoffs

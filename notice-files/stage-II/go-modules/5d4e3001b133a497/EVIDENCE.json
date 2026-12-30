@@ -1,0 +1,10 @@
+{
+  "name": "github.com/tomnomnom/linkheader",
+  "version": "v0.0.0-20250811210735-e5fe3b51442e",
+  "h1": "h1:tD38/4xg4nuQCASJ/JxcvCHNb46w0cdAaJfkzQOO1bA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "357b96007f734eb3ff921cb0bc533c763271e7d3f04c5fec7b9eab51f71be663"
+  },
+  "license": "MIT"
+}

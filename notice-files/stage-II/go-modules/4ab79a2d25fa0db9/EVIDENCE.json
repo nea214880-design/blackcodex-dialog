@@ -1,0 +1,10 @@
+{
+  "name": "google.golang.org/genproto/googleapis/api",
+  "version": "v0.0.0-20260921155816-b14227669459",
+  "h1": "h1:GS9OIt/j7c8bvBjYNgnKQysVfmV7e4jM0H8ZK95G4t8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "license": "Apache-2.0"
+}

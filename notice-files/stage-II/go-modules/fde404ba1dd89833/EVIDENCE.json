@@ -1,0 +1,10 @@
+{
+  "name": "github.com/dlclark/regexp2/v2",
+  "version": "v2.8.0",
+  "h1": "h1:CekDhPLGfm+GAJmPVFIG+5dqMIQPkyHJll7BbdneDfw=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "9be5d04bb4d706914d5bf943710da4afeb42048f7c529902fb57c82762a991a9"
+  },
+  "license": "MIT"
+}

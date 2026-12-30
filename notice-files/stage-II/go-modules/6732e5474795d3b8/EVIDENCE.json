@@ -1,0 +1,10 @@
+{
+  "name": "github.com/miekg/dns",
+  "version": "v1.1.73",
+  "h1": "h1:uhT8nJxmTrPJYClxVxTCX+CVn6qnzSiybRk72Z6DgrE=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "f200ff9bad73385db2ed81e23ee2c1fe069eb5776e17fae4ee85ad0a9e1361a5"
+  },
+  "license": "BSD-3-Clause"
+}

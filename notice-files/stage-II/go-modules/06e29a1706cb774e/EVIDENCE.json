@@ -1,0 +1,10 @@
+{
+  "name": "github.com/wlynxg/anet",
+  "version": "v0.0.5",
+  "h1": "h1:J3VJGi1gvo0JwZ/P1/Yc/8p63SoW98B5dHkYDmpgvvU=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "6b8970dbe36fe214fd02b438c06daee19897708e435d761ecd18adc9ef7e7a05"
+  },
+  "license": "BSD-3-Clause"
+}

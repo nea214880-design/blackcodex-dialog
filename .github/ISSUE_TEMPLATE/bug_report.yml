@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a reproducible defect in a local or authorized installation.
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version and OS
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected and actual behavior
+      description: Use synthetic data. Never include a password, token, private key or personal data. Security issues should be reported privately per SECURITY.md.
+    validations:
+      required: true

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mattn/go-runewidth",
+  "version": "v0.0.24",
+  "h1": "h1:cpokDiIn0MGnhdHwuWnJBITySJ20QyNGnY2kR/ay2DU=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "88a2379b3ca34bf5c57127aff9dcb802bbb60ece0805cdbda65b3bd115f971d9"
+  },
+  "license": "MIT"
+}

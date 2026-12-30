@@ -1,0 +1,9 @@
+:root{color-scheme:light dark;font:14px/1.35 system-ui;color:CanvasText;background:Canvas}main{max-width:31rem;margin:20px auto;padding:0 12px}h1{font-size:21px;margin:0}p,small{opacity:.8}form{display:grid;gap:12px}label{display:flex;align-items:center;gap:10px;justify-content:space-between}label:has([type=checkbox]){justify-content:flex-start}label:has([type=url]){display:grid}input,select,button{font:inherit;border:1px solid GrayText;border-radius:6px;padding:.4em .6em;background:Canvas;color:CanvasText}input[type=range],input[type=checkbox]{accent-color:#416ac7}button{justify-self:start;background:#264eab;color:white;padding:.5em 1em}input:focus:not(:focus-visible){outline:none}body.keyboard :focus-visible{outline:2px solid #6499ea;outline-offset:2px}
+
+/* Pointer focus does not change control borders; Tab keeps the explicit indicator. */
+body:not(.keyboard) :is(input,select,button):focus{outline:none;box-shadow:none}
+
+/* Каллиграф: local packaged font, no external resource. */
+@font-face{font-family:Onest;src:url('native/Onest-Variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+:root{font:400 14px/1.45 Onest,"Segoe UI",sans-serif;letter-spacing:normal}
+h1{font-size:24px;font-weight:700;line-height:1.25}small{font-size:13px;font-weight:400}label{font-size:13px;font-weight:400}button{font-size:14px;font-weight:500;letter-spacing:normal}input,select{min-width:0;font-size:14px;max-width:100%}label:not(:has([type=checkbox])){flex-wrap:wrap}

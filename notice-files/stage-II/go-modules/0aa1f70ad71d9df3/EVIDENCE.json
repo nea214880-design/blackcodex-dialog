@@ -1,0 +1,10 @@
+{
+  "name": "github.com/libdns/libdns",
+  "version": "v1.1.1",
+  "h1": "h1:wPrHrXILoSHKWJKGd0EiAVmiJbFShguILTg9leS/P/U=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "e75b5c81dc881b74f84c306c2d0b7db1affbe78d9c0feb5722eb432fd534bea5"
+  },
+  "license": "MIT"
+}

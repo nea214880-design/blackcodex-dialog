@@ -1,0 +1,10 @@
+{
+  "name": "dario.cat/mergo",
+  "version": "v1.0.2",
+  "h1": "h1:85+piFYR1tMbRrLcDwR18y4UKJ3aH1Tbzi24VRW1TK8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "cb7684632b729955293cab8a0bbf4134d53d9532a30761c33c8a4878302a7bd3"
+  },
+  "license": "BSD-3-Clause"
+}

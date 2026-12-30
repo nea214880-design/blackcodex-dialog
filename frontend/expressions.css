@@ -1,0 +1,30 @@
+.line-sticker {display:block;width:148px;height:auto;max-width:100%;aspect-ratio:1}
+.expression-picker {
+  position:relative;width:min(360px,100%);height:min(390px,52dvh);max-height:100%;
+  display:flex;flex-direction:column;gap:8px;overflow:auto;
+  padding:12px;background:var(--paper);color:var(--fg);
+  font-size:14px;border:1px solid var(--line);border-radius:6px;white-space:normal;
+}
+.expression-picker .xp-line {display:flex;align-items:center;gap:8px}
+.expression-picker :is(input,select) {min-width:0;padding:6px 8px;font-size:13px}
+.expression-picker input[type=search] {flex:none;width:100%;background:var(--bg)}
+.expression-picker select {margin-left:auto;max-width:60%}
+.expression-picker button {color:var(--fg);padding:4px;justify-content:center;align-items:center}
+.expression-picker .xp-line button {padding:8px}
+.expression-picker .xp-scroll {min-height:72px;flex:auto;overflow:auto;overscroll-behavior:contain}
+.expression-picker h4 {font-size:13px;font-weight:600;color:var(--mut);margin:4px 0}
+.expression-picker .xp-scroll p {color:var(--mut);margin:12px 0}
+.expression-picker .xp-icons,.expression-picker .xp-sets {display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:2px;margin-bottom:8px}
+.expression-picker .xp-icons button {height:36px;font:22px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.expression-picker .xp-sets {grid-template-columns:repeat(4,minmax(0,1fr))}
+.expression-picker .xp-sets button {min-width:0;aspect-ratio:1}
+.expression-picker .xp-sets svg {width:100%;height:auto}
+.expression-picker .xp-sets button[aria-pressed=true] {outline:1px solid var(--accent);outline-offset:-1px;background:var(--bg)}
+.expression-picker .xp-sets button[aria-pressed=true]:focus-visible {outline-width:2px}
+.expression-picker .xp-preview {display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.expression-picker .xp-preview svg {width:min(112px,16dvh);height:auto}
+.expression-picker .xp-preview strong {display:block;margin-bottom:8px}
+.expression-picker .xp-preview button {background:var(--accent);color:var(--paper);font-size:14px;padding:8px 12px}
+.expression-picker .xp-preview button:hover {background:var(--nav)}
+.expression-picker .xp-preview button:focus-visible {outline:2px solid var(--paper);outline-offset:-4px}
+.expression-picker [role=alert] {font-size:13px;color:#982f3f}

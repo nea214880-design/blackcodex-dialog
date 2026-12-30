@@ -1,0 +1,10 @@
+{
+  "name": "github.com/go-jose/go-jose/v3",
+  "version": "v3.0.5",
+  "h1": "h1:BLLJWbC4nMZOfuPVxoZIxeYsn6Nl2r1fITaJ78UQlVQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "license": "Apache-2.0"
+}

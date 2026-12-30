@@ -1,0 +1,40 @@
+/* «Каллиграф»: retained Line 2.0 layout, colors, interactions and media. */
+@font-face {
+  font-family: Onest;
+  src: url('/fonts/Onest-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --line-system-font: Onest, "Segoe UI", Arial, sans-serif; }
+:root body { font-family: var(--line-system-font); font-size: 14px; font-weight: 400; line-height: 1.45; letter-spacing: normal; }
+:root body :is(button,input,select,textarea) { font-family: inherit; letter-spacing: normal; }
+:root body :is(h1,h2,h3,h4,h5,h6,small,label,time,em,strong,b) { letter-spacing: normal; }
+:root body h1,:root body main>header h2,:root body .thread-shell>header h2,:root body .dm-identity b { font-size: 24px; font-weight: 700; line-height: 1.25; }
+:root body :is(h2,h3),:root body .settings-scroll h2,:root body :is(aside,.sheet,.info) h5 { font-size: 16px; font-weight: 600; line-height: 1.35; }
+:root body :is(h4,h6),:root body .settings-scroll h5,:root body .expression-picker h4 { font-size: 14px; font-weight: 600; }
+:root body :is(.row b,.name-open b,.eye-panel-title strong,.eye-echo strong,.eye-call-title strong) { font-size: 14px; font-weight: 600; }
+:root body :is(small,label,.hint,.line-auth-intro,.entry p,.handle-hint,.dialog-distribution,.eye-echo p,.call-history-row small,.profile-card dt,.dm-identity small) { font-size: 13px; font-weight: 400; }
+:root body :is(input,textarea,select) { font-size: 14px; font-weight: 400; }
+:root body button:not(.row,.dm-identity,.name-open,.profile-open,.author-link,.reaction-quick button,.xp-icons button,.emoji-cell,.reaction-pair button) { font-size: 14px; font-weight: 500; }
+:root body .thread article .bubble > p { font-size: 15px; font-weight: 400; line-height: 1.5; }
+:root body :is(time,.thread article time,.thread article time .edited,.row time) { font-size: 12px; font-weight: 400; }
+:root body .thread .author-link { font-size: 14px; font-weight: 600; }
+:root body .av { font-family: var(--line-system-font); font-weight: 600; }
+:root body .brand { letter-spacing: .3px; }
+:root body .line-auth-cover small { font-size: 13px; letter-spacing: .4px; }
+:root body .line-auth-cover strong { letter-spacing: .7px; }
+:root body .eye-echo { margin-top: 16px; }
+:root body .eye-echo-entry { justify-content: flex-start; }
+:root body .eye-echo-entry span { min-width: 0; overflow-wrap: anywhere; }
+:root body .call-tab h2 { margin-bottom: 12px; }
+:root body .settings-scroll .entry > div { min-width: 0; }
+:root body .settings-scroll .entry button { flex-shrink: 0; }
+:root body .settings-scroll .field { font-size: 13px; }
+:root body .chat-list-filters { flex-wrap: wrap; }
+/* Keep mobile input size for native keyboard zoom prevention. Preserve compact call titles. */
+@media (pointer: coarse) and (max-width: 600px), (pointer: coarse) and (max-width: 950px) and (max-height: 500px) {
+  :root:not([data-dialog-desktop]) body .composer textarea { font-size: 16px; }
+  :root:not([data-dialog-desktop]) body .thread-shell>header :is(h2,.dm-identity b) { font-size: 16px; }
+}
+:root body main:has(.eye-slot .call-screen) .thread-shell>header :is(h2,.dm-identity b) { font-size: 16px; }

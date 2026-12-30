@@ -1,0 +1,11 @@
+{
+  "name": "google.golang.org/protobuf",
+  "version": "v1.36.12",
+  "h1": "h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "4835612df0098ca95f8e7d9e3bffcb02358d435dbb38057c844c99d7f725eb20",
+    "PATENTS": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+  },
+  "license": "BSD-3-Clause"
+}

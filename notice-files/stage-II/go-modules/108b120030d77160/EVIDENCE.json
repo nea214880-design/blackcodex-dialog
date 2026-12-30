@@ -1,0 +1,10 @@
+{
+  "name": "github.com/jxskiss/base62",
+  "version": "v1.1.0",
+  "h1": "h1:A5zbF8v8WXx2xixnAKD2w+abC+sIzYJX+nxmhA6HWFw=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "b870a7ebbcce98c46e5b262c29a5d17f0dab1c90831169dea05dce775ab05aad"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/zeebo/xxh3",
+  "version": "v1.1.0",
+  "h1": "h1:s7DLGDK45Dyfg7++yxI0khrfwq9661w9EN78eP/UZVs=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "f19854b341534d1f2314c0c70d9cd2bb4fa1f7c86fffdc4444ca33cccce412ba"
+  },
+  "license": "BSD-2-Clause"
+}

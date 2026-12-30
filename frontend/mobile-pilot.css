@@ -1,0 +1,36 @@
+/* Desktop and the native Windows shell retain their accepted layout. */
+@media (pointer: coarse) and (max-width: 600px), (pointer: coarse) and (max-width: 950px) and (max-height: 500px) {
+  :root:not([data-dialog-desktop]) .desk-layout > :is(aside, .chat-split) { display: none; }
+  :root:not([data-dialog-desktop]) .desk-layout > main[data-mobile-chat-list=true]:not(:has(.call-screen)) { display: none; }
+  :root:not([data-dialog-desktop]) .desk-layout:has(>main[data-mobile-chat-list=true]):not(:has(>main .call-screen)) > aside {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+  }
+  :root:not([data-dialog-desktop]) #app > nav { overflow-y: auto; }
+  :root:not([data-dialog-desktop]) #app > nav > * { flex-shrink: 0; }
+  :root:not([data-dialog-desktop]) .desk-layout > main { min-width: 0; min-height: 0; }
+  :root:not([data-dialog-desktop]) .thread-shell .composer {
+    display: grid;
+    grid-template:
+      "draft draft draft" auto
+      "plus tools send" auto / auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  :root:not([data-dialog-desktop]) .composer textarea {
+    grid-area: draft;
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  :root:not([data-dialog-desktop]) .composer .plus-wrap { grid-area: plus; }
+  :root:not([data-dialog-desktop]) .composer .composer-tools { grid-area: tools; justify-self: end; }
+  :root:not([data-dialog-desktop]) .composer > button { grid-area: send; }
+  :root:not([data-dialog-desktop]) .call-screen .call-controls { display: flex; flex-direction: column; min-width: 0; }
+  :root:not([data-dialog-desktop]) .call-screen .call-actions { height: auto; min-width: 0; flex-wrap: wrap; gap: 4px; padding-block: 3px; }
+  :root:not([data-dialog-desktop]) .call-screen .call-actions .eye-round { width: 36px; min-width: 36px; height: 36px; }
+  :root:not([data-dialog-desktop]) .call-screen[data-chat-open=true] .call-participants { max-height: min(22dvh, 150px); }
+  :root:not([data-dialog-desktop]) .thread-shell, :root:not([data-dialog-desktop]) .thread { min-height: 0; }
+}

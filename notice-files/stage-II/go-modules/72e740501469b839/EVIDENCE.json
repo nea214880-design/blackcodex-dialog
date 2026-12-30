@@ -1,0 +1,10 @@
+{
+  "name": "github.com/quic-go/quic-go",
+  "version": "v0.64.1",
+  "h1": "h1:BCNTP+6x6++OPKrGST2FR3f1tycx8O3QOA3QQv09g70=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "77d0b7b53e8abb84cf4dd3f9945a7fdf27044240d2e8023966a721a9a46fe96e"
+  },
+  "license": "MIT"
+}

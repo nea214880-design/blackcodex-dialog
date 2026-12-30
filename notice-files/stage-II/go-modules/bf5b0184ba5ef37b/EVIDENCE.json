@@ -1,0 +1,10 @@
+{
+  "name": "github.com/x448/float16",
+  "version": "v0.8.4",
+  "h1": "h1:qLwI1I70+NjRFUR3zs1JPUCgaCXSh3SW62uAKT1mSBM=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "a555f1194fdac34da70fb416968f7e2217b02352c26c1eac2fa45fcb4290ae8d"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/go-chi/chi/v5",
+  "version": "v5.4.0",
+  "h1": "h1:+ufzvFTGKyin26Or5DLrlIDq4ygIDBVcj7oVNeeaYFE=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "a2d51b7515acfaff2f7a88688650f2fc4fd99561383e72bba2305e3db59a1647"
+  },
+  "license": "MIT"
+}

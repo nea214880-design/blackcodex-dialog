@@ -1,0 +1,14 @@
+{
+  "name": "black-codex-dialog",
+  "productName": "BLACK CODEX DIALOG 0.8",
+  "version": "0.8.0-rc.1",
+  "description": "BLACK CODEX DIALOG 0.8 Open Source Beta",
+  "main": "main.cjs",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": "BLACK CODEX",
+  "scripts": {
+    "test": "node --test policy.test.cjs"
+  },
+  "dialogDistribution": "installed"
+}

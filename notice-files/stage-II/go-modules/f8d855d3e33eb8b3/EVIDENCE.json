@@ -1,0 +1,10 @@
+{
+  "name": "github.com/klauspost/cpuid/v2",
+  "version": "v2.4.2",
+  "h1": "h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "5d966570d7a442d4e969892860a914e542c97f262c873baee8f0aa48e1f40212"
+  },
+  "license": "MIT"
+}

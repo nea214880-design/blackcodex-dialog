@@ -1,0 +1,10 @@
+{
+  "name": "github.com/caddyserver/zerossl",
+  "version": "v0.1.6",
+  "h1": "h1:1yrhTx5DWi43wOJPQ+Y4mVl++EPmSqqT/4REW//lsas=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "1ef7b0f3816510e2c4727a6e45b770ddb5ab123d73074e7f0b424767db0f9f7b"
+  },
+  "license": "MIT"
+}

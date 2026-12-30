@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pion/sdp/v3",
+  "version": "v3.0.20",
+  "h1": "h1:TS6DViqcmp+49f0+mjw9anbr9xY3vJtsZewxAvlMCRQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "6483daf6c8aa2c8192528e60be098aa82dd18f6d7b96dc8246f4f7c3333fbf3f"
+  },
+  "license": "MIT"
+}

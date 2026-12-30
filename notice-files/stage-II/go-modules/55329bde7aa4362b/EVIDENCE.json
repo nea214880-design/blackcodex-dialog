@@ -1,0 +1,11 @@
+{
+  "name": "golang.org/x/sys",
+  "version": "v0.1.0",
+  "h1": "h1:kunALQeHf1/185U1i0GOB/fy1IPRDDpuoOOqRReG57U=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
+    "PATENTS": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+  },
+  "license": "BSD-3-Clause"
+}

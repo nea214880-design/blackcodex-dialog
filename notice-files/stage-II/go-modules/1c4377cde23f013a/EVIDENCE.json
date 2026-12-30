@@ -1,0 +1,10 @@
+{
+  "name": "github.com/quic-go/qpack",
+  "version": "v0.6.0",
+  "h1": "h1:g7W+BMYynC1LbYLSqRt8PBg5Tgwxn214ZZR34VIOjz8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.md": "1b6a897efd39b20b3cdce8cd306160d115dbded39d855ceeffe21dc11e4d53df"
+  },
+  "license": "MIT"
+}

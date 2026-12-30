@@ -1,0 +1,10 @@
+{
+  "name": "github.com/rs/cors",
+  "version": "v1.11.1",
+  "h1": "h1:eU3gRzXLRK57F5rKMGMZURNdIG4EoAmX8k94r9wXWHA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c21f3b628875c093885ba085d13959b5e78841d64a8fe76c10ba7293aec32fc7"
+  },
+  "license": "MIT"
+}

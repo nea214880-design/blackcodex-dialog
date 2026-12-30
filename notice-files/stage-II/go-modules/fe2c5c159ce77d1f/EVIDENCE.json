@@ -1,0 +1,10 @@
+{
+  "name": "github.com/cespare/xxhash/v2",
+  "version": "v2.3.0",
+  "h1": "h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.txt": "f566a9f97bacdaf00d9f21dd991e81dc11201c4e016c86b470799429a1c9a79c"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/google/go-tspi",
+  "version": "v0.3.0",
+  "h1": "h1:ADtq8RKfP+jrTyIWIZDIYcKOMecRqNJFOew2IT0Inus=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+  },
+  "license": "Apache-2.0"
+}

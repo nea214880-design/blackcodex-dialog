@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mattn/go-colorable",
+  "version": "v0.1.15",
+  "h1": "h1:+u9SLTRGnXv73cEsnsmoZBom+dMU88B2M0aDcWy0/jY=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "88a2379b3ca34bf5c57127aff9dcb802bbb60ece0805cdbda65b3bd115f971d9"
+  },
+  "license": "MIT"
+}

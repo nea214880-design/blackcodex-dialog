@@ -1,0 +1,11 @@
+{
+  "name": "github.com/zeebo/blake3",
+  "version": "v0.2.4",
+  "h1": "h1:KYQPkhpRtcqh0ssGYcKLG1JYvddkEA8QwCM/yBqhaZI=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "0589f544f68ffc436e6e21efec2cf7cc2dbb2ac09ce6cb8a8cdb75ab74489716"
+  },
+  "license": "CC0-1.0",
+  "classificationNote": "Top-level LICENSE inspected separately, including variant text; does not determine every subcomponent."
+}

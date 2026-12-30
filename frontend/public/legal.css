@@ -1,0 +1,8 @@
+@font-face{font-family:Onest;src:url('/fonts/Onest-Variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;font-family:Onest,system-ui,sans-serif;background:#f0f3f9;color:#182641}
+body{margin:0;padding:24px;line-height:1.55}
+main{box-sizing:border-box;max-width:740px;margin:32px auto;background:#fff;border:1px solid #d5deed;border-radius:20px;padding:clamp(22px,6vw,48px)}
+a{color:#2458c4;text-underline-offset:3px}h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:16px 0}h2{font-size:18px;margin:28px 0 8px}p{margin:8px 0 16px}.brand{font-weight:700;letter-spacing:.04em}.note{color:#52617c;font-size:13px;border-left:3px solid #5379d7;padding-left:12px}
+a:focus-visible{outline:2px solid #5379d7;outline-offset:3px}
+@media(prefers-color-scheme:dark){:root{background:#101622;color:#e5eaf4}main{background:#192233;border-color:#34425a}a{color:#9dbbff}.note{color:#b0bdd2}}
+@media(max-width:480px){body{padding:12px}main{margin:10px auto;border-radius:14px}}

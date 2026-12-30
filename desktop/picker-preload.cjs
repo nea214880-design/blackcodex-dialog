@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');if(process.isMainFrame)contextBridge.exposeInMainWorld('localPicker',{list:()=>ipcRenderer.invoke('dialog:picker-list'),select:v=>ipcRenderer.send('dialog:picker-select',v)});

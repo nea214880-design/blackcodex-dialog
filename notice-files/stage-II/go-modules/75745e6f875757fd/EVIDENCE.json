@@ -1,0 +1,10 @@
+{
+  "name": "github.com/Masterminds/semver/v3",
+  "version": "v3.5.0",
+  "h1": "h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.txt": "2db9097f7b3750c1c9426996d21fe443d339131fb758c2167d2d5fabe8e6cbf9"
+  },
+  "license": "MIT"
+}

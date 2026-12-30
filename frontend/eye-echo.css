@@ -1,0 +1,8 @@
+.eye-echo{padding:10px 12px;border:1px solid var(--line);border-radius:6px;color:var(--fg);background:var(--paper)}
+.eye-echo>header,.eye-echo-actions,.eye-echo-entry{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eye-echo>header{justify-content:space-between}
+.eye-echo-entry{width:100%;text-align:left;background:transparent;padding:0}
+.eye-echo strong,.eye-echo small{display:block}
+.eye-echo small,.eye-echo p{color:var(--mut);font-size:13px}
+.eye-echo p{margin:8px 0}
+.eye-echo-actions audio{width:min(100%,290px);height:34px}

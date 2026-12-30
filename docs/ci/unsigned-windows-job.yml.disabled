@@ -1,0 +1,26 @@
+# INACTIVE job fragment, not a workflow. Requires a reviewed trigger and separate binary-gate approval. Never upload build artifacts from this source-only tree.
+  unsigned_windows_rc:
+    if: github.event_name == 'workflow_dispatch' && inputs.build_windows_rc == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.24.0'
+      - name: Verify and unpack pinned NSIS compiler
+        run: bash scripts/fetch-nsis-debian.sh "$RUNNER_TEMP/dialog-nsis"
+      - name: Fetch and verify official Electron runtime
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip -o electron.zip
+          echo '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3  electron.zip' | sha256sum -c
+      - name: Build isolated unsigned 0.8 candidates
+        run: |
+          export NSISDIR="$RUNNER_TEMP/dialog-nsis/root/usr/share/nsis"
+          python3 scripts/build-windows.py --runtime "$RUNNER_TEMP/electron.zip" --out "$RUNNER_TEMP/dialog-win-out" --stage "$RUNNER_TEMP/dialog-win-stage" --makensis "$RUNNER_TEMP/dialog-nsis/root/usr/bin/makensis"
+      - name: Verify the runner-local Windows output (no upload)
+        working-directory: ${{ runner.temp }}/dialog-win-out
+        run: sha256sum --quiet -c SHA256SUMS.txt

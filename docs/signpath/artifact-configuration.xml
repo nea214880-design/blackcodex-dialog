@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- INACTIVE, installer only, pending Foundation acceptance and exact Windows metadata match.
+     Upload a GitHub Actions artifact wrapping just this EXE. No nested or upstream signing. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="DIALOG-0.8.0-rc.1-Windows-x64-Setup-UNSIGNED.exe"
+             product-name="BLACK CODEX DIALOG 0.8"
+             company-name="BLACK CODEX"
+             product-version="0.8.0.1"
+             file-version="0.8.0.1">
+      <authenticode-sign hash-algorithm="sha256"/>
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

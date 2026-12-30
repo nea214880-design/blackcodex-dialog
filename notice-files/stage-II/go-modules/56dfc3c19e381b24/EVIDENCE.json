@@ -1,0 +1,10 @@
+{
+  "name": "github.com/bep/debounce",
+  "version": "v1.2.1",
+  "h1": "h1:v67fRdBA9UQu2NhLFXrSg0Brw7CexQekrBwDMM8bzeY=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "77d1b21a5460ffc70d50101e9490a44b35dd713dab8a6f847c54ce4d3e81234a"
+  },
+  "license": "MIT"
+}

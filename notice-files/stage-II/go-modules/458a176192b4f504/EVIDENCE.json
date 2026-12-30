@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mitchellh/copystructure",
+  "version": "v1.2.0",
+  "h1": "h1:vpKXTN4ewci03Vljg/q9QvCGUDttBOGBIa15WveJJGw=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "3c377fad2e5ae1d7081c7c2f16da867a87cca1d1f5f1aa7ed0b8a16bb553142a"
+  },
+  "license": "MIT"
+}

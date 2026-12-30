@@ -1,0 +1,10 @@
+{
+  "name": "github.com/puzpuzpuz/xsync/v4",
+  "version": "v4.5.0",
+  "h1": "h1:vOSWu6b57/emh+L/Cw0BeQfvxa/cogFywXHeGUxQxAg=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "license": "Apache-2.0"
+}

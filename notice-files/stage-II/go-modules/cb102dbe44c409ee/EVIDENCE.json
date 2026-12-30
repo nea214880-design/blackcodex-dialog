@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mitchellh/go-homedir",
+  "version": "v1.1.0",
+  "h1": "h1:lukF9ziXFxDFPkA1vsr5zpc1XuPDn/wFntq5mG+4E0Y=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "22adc4abdece712a737573672f082fd61ac2b21df878efb87ffcff4354a07f26"
+  },
+  "license": "MIT"
+}

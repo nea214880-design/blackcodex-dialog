@@ -1,0 +1,11 @@
+{
+  "name": "github.com/coreos/go-oidc/v3",
+  "version": "v3.21.0",
+  "h1": "h1:wZo4Q9Pum8dYEj0eMUPrqR+kvuGkeUplbLpNCkBqoWM=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+    "NOTICE": "dccd26c6fd9c296daf44d0bc56bb4efc566edd4880381b3331c9a63e6e471338"
+  },
+  "license": "Apache-2.0"
+}

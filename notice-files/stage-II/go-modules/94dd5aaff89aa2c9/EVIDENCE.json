@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pkg/errors",
+  "version": "v0.9.1",
+  "h1": "h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "8d427fd87bc9579ea368fde3d49f9ca22eac857f91a9dec7e3004bdfab7dee86"
+  },
+  "license": "BSD-2-Clause"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@bufbuild/protobuf",
+  "version": "1.10.1",
+  "tarball": "https://registry.npmjs.org/@bufbuild/protobuf/-/protobuf-1.10.1.tgz",
+  "sha256": "fb3994714b44282407a1317b084949921d881df03393bacff2c799e474d85007",
+  "integrity": "sha512-wJ8ReQbHxsAfXhrf9ixl0aYbZorRuOWpBNzm8pL8ftmSxQx/wnJD5Eg861NwJU/czy2VXFIebCeZnZrI9rktIQ==",
+  "declared_license": "(Apache-2.0 AND BSD-3-Clause)",
+  "notices": []
+}

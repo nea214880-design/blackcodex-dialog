@@ -1,0 +1,10 @@
+{
+  "name": "github.com/aryann/difflib",
+  "version": "v0.0.0-20210328193216-ff5ff6dc229b",
+  "h1": "h1:uUXgbcPDK3KpW29o4iy7GtuappbWT0l5NaMo9H9pJDw=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "949aa74c306e61ac17d96a8c4eb52d69f803722fa5b5009dec83c37b65c730ec"
+  },
+  "license": "MIT"
+}

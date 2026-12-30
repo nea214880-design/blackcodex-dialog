@@ -1,0 +1,10 @@
+{
+  "name": "github.com/quic-go/webtransport-go",
+  "version": "v0.13.0",
+  "h1": "h1:RJLrTUHlTj8jJaQlQJUy0z0Mf7u1fVM0I6L1b9pe2M0=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "83fcbe9e2a58019f63c1eb3dbccd74ec735bf69a750822bf4a0a17a1d174672c"
+  },
+  "license": "MIT"
+}

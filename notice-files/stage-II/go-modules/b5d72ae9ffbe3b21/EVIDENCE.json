@@ -1,0 +1,10 @@
+{
+  "name": "github.com/gammazero/deque",
+  "version": "v1.2.3",
+  "h1": "h1:UZao0xTRHDtTPyOqRFPDqDWeyuc4NHds5v8W+I1Ms98=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "33b7614d6cb1f09eb73b72656228375212267f74ea4719768dc8aef5aad288a7"
+  },
+  "license": "MIT"
+}

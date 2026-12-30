@@ -1,0 +1,11 @@
+{
+  "name": "loglevel",
+  "version": "1.9.2",
+  "tarball": "https://registry.npmjs.org/loglevel/-/loglevel-1.9.2.tgz",
+  "sha256": "9d9aadc0cb581318551ba42f04fe336e3876b42a294cae2d80500e49bdf728ee",
+  "integrity": "sha512-HgMmCqIJSAKqo68l0rS2AanEWfkxaZ5wNiEFb5ggm08lDs9Xl2KxBlX3PTcaD2chBM1gXAYf491/M2Rv8Jwayg==",
+  "declared_license": "MIT",
+  "notices": [
+    "package/LICENSE-MIT"
+  ]
+}

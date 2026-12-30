@@ -1,0 +1,10 @@
+{
+  "name": "github.com/KimMachineGun/automemlimit",
+  "version": "v1.0.0",
+  "h1": "h1:+MqlvDE/pkJNjk1rU+O14QsH8k10nJAD0frB0lsxyvw=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "28576a98c02916f720f05aa4a9e30dabfb91cc153efeecd63d34616694d9ff60"
+  },
+  "license": "MIT"
+}

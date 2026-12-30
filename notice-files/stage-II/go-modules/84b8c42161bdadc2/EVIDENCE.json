@@ -1,0 +1,10 @@
+{
+  "name": "github.com/frostbyte73/core",
+  "version": "v0.1.1",
+  "h1": "h1:ChhJOR7bAKOCPbA+lqDLE2cGKlCG5JXsDvvQr4YaJIA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "a2e0c945f7a67b846a064a6d35e75b39b63c185e6d3ca449c7e71042080a538a"
+  },
+  "license": "MIT"
+}

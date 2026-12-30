@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mackerelio/go-osstat",
+  "version": "v0.2.8",
+  "h1": "h1:I2duicTaCGWoM53XwAwA9OIe1inu0xnVs8/pqOWWVr4=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.txt": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  "license": "Apache-2.0"
+}

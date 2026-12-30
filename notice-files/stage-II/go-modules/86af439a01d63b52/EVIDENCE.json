@@ -1,0 +1,10 @@
+{
+  "name": "github.com/tailscale/tscert",
+  "version": "v0.0.0-20251216020129-aea342f6d747",
+  "h1": "h1:RnBbFMmodYzhC6adOjTbtUQXyzV8dcvKYbolzs6Qch0=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "3227488750adebf5a8b33cc4105a109ae3d3267191c2a9ac7a2ecc38805ad4e8"
+  },
+  "license": "BSD-3-Clause"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/ccoveille/go-safecast/v2",
+  "version": "v2.0.1",
+  "h1": "h1:2+mIu3gXtwmWelBia2kkxfB8eP4orTHDH7ClSlWkd6I=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "ceb4a97e3600dc270b6b15cb8c1a42158efbdcd23f0e1256143ebd72f1d5fb56"
+  },
+  "license": "MIT"
+}

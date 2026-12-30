@@ -1,0 +1,10 @@
+{
+  "name": "github.com/dunglas/go-urlpattern",
+  "version": "v1.0.0",
+  "h1": "h1:AmMwIDXWJFezeE1v38rxvQRGvvzTlityFuifLLVfoQQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "033df283c9686328c4ba0670394585219888c1b9f61f7fa749f9120a4db5c7c0"
+  },
+  "license": "BSD-3-Clause"
+}

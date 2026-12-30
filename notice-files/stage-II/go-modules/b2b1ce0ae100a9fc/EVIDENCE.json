@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mattn/go-isatty",
+  "version": "v0.0.24",
+  "h1": "h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "08eab1118c80885fa1fa6a6dd7303f65a379fcb3733e063d20d1bbc2c76e6fa1"
+  },
+  "license": "MIT"
+}

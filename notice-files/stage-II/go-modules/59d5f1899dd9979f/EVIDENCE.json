@@ -1,0 +1,10 @@
+{
+  "name": "github.com/redis/go-redis/v9",
+  "version": "v9.23.0",
+  "h1": "h1:/TTVdJa8BRNsybwwGGnmiYktHNlUXtbOQxlWpHBPL3s=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "a3a7dff87da3927db65cb4c87b1cfbc96ca2755704461a485d457be7ae300a86"
+  },
+  "license": "BSD-2-Clause"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pbnjay/memory",
+  "version": "v0.0.0-20210728143218-7b4eea64cf58",
+  "h1": "h1:onHthvaw9LFnH4t2DcNVpwGmV9E1BkGknEliJkfwQj0=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "f0e4a9d181cbbbc742355f1723a4273fff79d999fd4d65caa2dc92fbcc5937be"
+  },
+  "license": "BSD-3-Clause"
+}

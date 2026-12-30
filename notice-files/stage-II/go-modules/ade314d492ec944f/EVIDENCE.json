@@ -1,0 +1,10 @@
+{
+  "name": "github.com/klauspost/compress",
+  "version": "v1.20.1",
+  "h1": "h1:T7kKElXUMXrUJ2E9QhQhxFtcK5rPyLdsGZvdbLMPdiQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "0d9e582ee4bff57bf1189c9e514e6da7ce277f9cd3bc2d488b22fbb39a6d87cf"
+  },
+  "license": "Apache-2.0"
+}

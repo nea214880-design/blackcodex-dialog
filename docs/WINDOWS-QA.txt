@@ -1,0 +1,6 @@
+DIALOG 0.8.0-rc.1 — SOURCE-ONLY BETA / WINDOWS QA PARTIAL.
+No ready-made Windows binaries are distributed in the source tree.
+The local development packaging targets a separate 0.8 portable profile and a parallel per-user 0.8 setup; it intentionally does not reuse R2/R3 profile identity or overwrite an existing client. The canonical URI is preserved for compatibility without taking over an existing handler; the portable does not register it. See desktop/DESKTOP-RU.md.
+The maintainer confirmed the first native Portable execution and login. Windows SmartScreen blocked the subsequent launch; no bypass was attempted. Session persistence remains BLOCKED. Native replacement/decode testing was stopped before execution; clean installation, full coexistence and uninstallation remain NOT RUN. No Authenticode signature or publisher acceptance has been obtained.
+Use only an isolated test environment; do not install over an existing DIALOG release, connect to production, or disable/bypass Windows SmartScreen or Defender. Stop if blocked.
+Binary licensing and Windows acceptance gates remain blocked for distribution. A locally successful build is not permission to redistribute upstream binaries or a native PASS.

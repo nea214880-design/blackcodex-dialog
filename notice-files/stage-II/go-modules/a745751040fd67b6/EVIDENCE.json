@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mholt/acmez/v3",
+  "version": "v3.1.7",
+  "h1": "h1:XTqpuUcRdRoIBuDoI+M4mCnRnPTPN4rqH3Mb723Rg4U=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "license": "Apache-2.0"
+}

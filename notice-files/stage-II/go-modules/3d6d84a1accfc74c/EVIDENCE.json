@@ -1,0 +1,10 @@
+{
+  "name": "go.uber.org/automaxprocs",
+  "version": "v1.6.0",
+  "h1": "h1:O3y2/QNTOdbF+e/dpXNNW7Rx2hZ4sTIPyybbxyNqTUs=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "5d7e88625cbc52ce4a5da7902d7afb09255635b5a60de640e202b1af943b9a19"
+  },
+  "license": "MIT"
+}

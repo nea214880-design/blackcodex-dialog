@@ -1,0 +1,10 @@
+{
+  "name": "github.com/urfave/cli",
+  "version": "v1.22.17",
+  "h1": "h1:SYzXoiPfQjHBbkYxbew5prZHS1TOLT3ierW8SYLqtVQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "2be6c75f36f3022ea015fea7b1b7135ce67d477ee721d0fc6c98678badb13b8b"
+  },
+  "license": "MIT"
+}

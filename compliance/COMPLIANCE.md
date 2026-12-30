@@ -1,0 +1,32 @@
+# Source distribution and third-party rights / Лицензии исходников
+
+**Scope.** This tree contains the editable DIALOG Go, React/TypeScript and Electron sources, build/packaging scripts, tests and docs. It also contains assets and upstream source kits. “Source only” means no DIALOG executables, installers, container layers or compiled codec libraries are distributed. A font, image, sound, compressed source archive or prebuilt upstream JavaScript library is not a DIALOG executable. The exact source-file manifest is SHA256SUMS.txt.
+
+**Grant.** The owner designated **AGPL-3.0-only**, not “or later,” for DIALOG's own code. See [LICENSE](../LICENSE) and [COPYRIGHT.md](../COPYRIGHT.md); this is not a grant over third parties' works. The project-owned Line Stickers have a separate MIT grant. The owner identified the three desktop icons and notification sound as original project assets. Separate upstream licenses, notices, copyright and patent grants remain in place. The restricted registration of an operated test service is not a restriction on use or redistribution of the project sources.
+
+**Where to find sources and notices.**
+
+- The locked third-party packages are fetched from upstream (or a verified cache), not republished as a preinstalled node_modules/ or Go cache. See the Go module files under backend/ and npm locks in frontend/, backend/ and desktop/packaging/. Build instructions: [BUILD-RU.md](../scripts/BUILD-RU.md).
+- Vendored LiveKit JS 2.23.0 is a minified upstream distribution, **not** its preferred editable form. Its source is available in the SRI-pinned livekit-client tarball selected by backend/livekit-sdk-lock.json (package/src/, .umd.js and source map), and [upstream](https://github.com/livekit/client-sdk-js/tree/v2.23.0). The server build compares the vendored UMD to that tarball. Embedded libraries, license texts and special attributions (including the BSD varint code) are listed in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md), LICENSES/ and notice-files/upstream/.
+- Onest Variable copies in frontend/public/fonts/ and desktop/native/ have identical bytes. Keep Onest attribution and the [OFL text](../LICENSES/Onest-OFL-1.1.txt) with the font. Redistributing it with the app does not change its license.
+- Retained optional Windows codec source kits include the exact FFmpeg/Opus inputs documented in [media-source](media-source/SOURCE-PROVENANCE.md). Their upstream files retain their own licenses. In particular, the pristine FFmpeg source tree includes optional code under different terms; “LGPL-2.1-or-later” describes the selected shared-library configuration, not every file in that tree. Opus does not become LGPL by bundling. Upstream notices and builds have not been replaced by a blanket AGPL label. The source kits are not Windows binary redistribution clearance.
+- No Microsoft SDK/D3DCompiler DLL, signed executable or installer is included. The previous binary evaluation and untested native replacement/decode are separate gates, not blockers on offering these sources. Do not promise zero-warning Windows launch.
+- If distributing a DIALOG binary, provide the exact Corresponding Source including necessary build/install scripts on the terms of the applicable licenses; audit that actual binary separately. If a modified AGPL-covered network program is operated, conspicuously offer each remote user its running version's Corresponding Source from a network server at no charge under §13. No GitHub publication or public service is performed by preparing this tree.
+
+**SBOM.** The top-level CycloneDX 1.6 document identifies the current AUTH source inputs; it is not an SBOM of the historical private RC.1 binaries. It records every resolved npm row including optional platform variants, direct Go modules and checksums, including separately identified indirect go list -m all entries that do not prove linkage, nine dependencies identified in the exact vendored UMD, build/deployment inputs and included asset/source-kit hashes. Lockfile package integrity is a tarball hash, not evidence that a package was shipped. File-specific terms in upstream source kits and transitive dependencies inside build toolchains/CI runners are not exhaustively represented; the composition is marked incomplete.
+
+The separate [external runtime inventory](referenced-runtime-inventory.cdx.json) retains prior Syft evidence only for the exact hashes indicated. If a deployment pin changes, the root SBOM must no longer link that pin as byte-matched. Digest equality is not proof of vulnerability remediation, legal clearance, or successful operation.
+
+From a clean source checkout, after final changes:
+```sh
+python3 compliance/generate-source-sbom.py
+python3 compliance/generate-source-sbom.py --check
+(cd compliance/media-source && sha256sum -c SHA256SUMS)
+```
+The generator is deterministic and offline. If backend/go.mod or go.sum changes, populate a local verified Go module cache first, then use the exact CI Go version and run `python3 compliance/generate-source-sbom.py --refresh-go-graph` and repeat `--check`. The graph refresh enforces GOPROXY=off and excludes private machine paths. Its source input fingerprint is SHA-256 over each sorted POSIX-relative path (UTF-8), a NUL and that file's binary SHA-256, under .github/, backend/, frontend/, desktop/, deploy/, qa/ and scripts/; generated caches/build directories are excluded. The independent release manifest covers the whole delivered snapshot. When changing a dependency or license, inspect actual rights/notices, update corresponding sources and repeat review; regeneration alone does not clear a legal or security gate.
+
+**Кратко.** Собственный код DIALOG: AGPL-3.0-only; стикеры, шрифт и сторонние компоненты сохраняют свои лицензии. Готовые программы, образы и кодек DLL в дерево не входят. SBOM пересобирается из фактической версии исходников предыдущими командами. Проверка Windows/подписи, реальная почта и разрешение на публикацию учитываются отдельно.
+
+Primary references: [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html), [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/), [FFmpeg](https://ffmpeg.org/legal.html), [Opus](https://opus-codec.org/license/).
+
+The final source inventory additionally records the npm CLI and the five externally bundled libraries with advisory matches, without treating them as included application dependencies or a complete external toolchain SBOM.

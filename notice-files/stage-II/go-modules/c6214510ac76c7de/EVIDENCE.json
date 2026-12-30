@@ -1,0 +1,10 @@
+{
+  "name": "filippo.io/bigmod",
+  "version": "v0.1.0",
+  "h1": "h1:UNzDk7y9ADKST+axd9skUpBQeW7fG2KrTZyOE4uGQy8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+  },
+  "license": "BSD-3-Clause"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "github.com/livekit/psrpc",
+  "version": "v0.8.3-0.20261124192832-2826b474becf",
+  "h1": "h1:Z1NNwvGWTs7F3BpYX+Xb8KiLN8G/5Je25yIwjzhh5u8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "8db0d0c9536464c8b3cd402d8914a25ba8641b751af95e5389ef6c52587d9ed2"
+  },
+  "license": "Apache-2.0"
+}

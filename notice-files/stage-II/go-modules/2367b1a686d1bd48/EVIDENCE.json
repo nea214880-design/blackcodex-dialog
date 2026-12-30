@@ -1,0 +1,10 @@
+{
+  "name": "github.com/slackhq/nebula",
+  "version": "v1.11.2",
+  "h1": "h1:eP61cSfUuoEVGViD50gZBsAbBLPUAhoNOYewPmEwPG4=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "aefd0cce553f24945ce1c692c3c4f9fda581f078ba82977845715cd18565b3bd"
+  },
+  "license": "MIT"
+}

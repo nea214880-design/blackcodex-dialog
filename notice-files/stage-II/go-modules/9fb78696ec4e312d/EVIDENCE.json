@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pion/transport/v4",
+  "version": "v4.1.3",
+  "h1": "h1:Qf6b/NJRn8J0yJK/Ac/qq9oY6XcKiWiLf9Kxsi0x05o=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "6483daf6c8aa2c8192528e60be098aa82dd18f6d7b96dc8246f4f7c3333fbf3f"
+  },
+  "license": "MIT"
+}

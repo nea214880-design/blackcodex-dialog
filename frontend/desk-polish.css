@@ -1,0 +1,24 @@
+:root .body.desk-layout>aside{width:var(--chat-list-width);min-width:0;border-inline-end:0;container:chatlist / inline-size}
+.desk-layout>.chat-split{flex:0 0 8px;align-self:stretch;position:relative;background:var(--paper);touch-action:none;cursor:col-resize;user-select:none;z-index:1}
+.chat-split::after{content:"";position:absolute;inset:0 auto 0 3px;width:1px;background:var(--line)}
+.chat-split:focus-visible{outline:2px solid var(--line-focus);outline-offset:-2px}
+.chat-split:hover::after,.chat-split:focus-visible::after{background:var(--accent)}
+.desk-layout .marked-row .row-meta:empty{display:none}
+.desk-layout .marked-row .row{padding-inline:4px;gap:6px}
+.desk-layout .marked-row .chat-mark-actions summary{min-width:26px}
+@container chatlist (max-width:275px){
+ .marked-row .row-meta time{display:none}
+ .marked-row .row-meta:not(:has(b)){display:none}
+}
+:root .call-incoming{border-color:color-mix(in srgb,var(--fg) 16%,var(--paper));box-shadow:none}
+:root body{--line-dark-muted:#bac8dc;--line-dark-border:#43526b}
+:root[data-theme=dark] :is(.settings-scroll,.desk-layout aside) ::placeholder{color:var(--mut);opacity:1}
+.settings-scroll{min-height:0;flex:1;overflow:auto;background:var(--paper);overscroll-behavior:contain}
+.settings-scroll>.sheet,.settings-scroll>.eye-tools-host{overflow:visible;flex:none}
+.settings-scroll>.sheet,.settings-scroll .call-tab{padding:16px clamp(14px,4vw,85px);border-bottom:1px solid var(--line)}
+.settings-scroll h2{margin-bottom:10px;font-size:17px}
+.settings-scroll .settings-account-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+main:has(>.eye-slot>.call-screen[data-compact=false][data-chat-open=false])>.settings-scroll{display:none}
+:root[data-theme=dark] body{--desk-control-edge:#7286a0}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) body{--desk-control-edge:#7286a0}}
+:root :is(.settings-scroll,.desk-layout>aside) :is(select,.search,.field input){border-color:var(--desk-control-edge,var(--line))}

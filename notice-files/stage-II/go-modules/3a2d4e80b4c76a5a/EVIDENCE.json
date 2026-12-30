@@ -1,0 +1,10 @@
+{
+  "name": "github.com/jellydator/ttlcache/v3",
+  "version": "v3.4.1",
+  "h1": "h1:bOdXmXiycyK6E6Qjyuj5vl+/vU3SCOoDs8a86NbHjAQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "dfc038ce593ab8f6e92ebcabd5c2dab9ce935d72797d86c73c51a3a6a91bd012"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/goccy/go-json",
+  "version": "v0.10.6",
+  "h1": "h1:p8HrPJzOakx/mn/bQtjgNjdTcN+/S6FcG2CTtQOrHVU=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "a707cd425201945d57500566c47c74dc9fb8cd02ef91b9a761abddeb2401e6a7"
+  },
+  "license": "MIT"
+}

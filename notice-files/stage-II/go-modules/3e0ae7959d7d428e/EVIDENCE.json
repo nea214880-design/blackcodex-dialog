@@ -1,0 +1,10 @@
+{
+  "name": "github.com/yuin/goldmark-highlighting/v2",
+  "version": "v2.0.0-20230729083705-37449abec8cc",
+  "h1": "h1:+IAOyRda+RLrxa1WC7umKOZRsGq4QrFFMYApOeHzQwQ=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c1d6f653c38c80294dc7994647ba0dcc508ce64a86996303c804efa2f7982bff"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pion/logging",
+  "version": "v0.2.4",
+  "h1": "h1:tTew+7cmQ+Mc1pTBLKH2puKsOvhm32dROumOZ655zB8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "87272dba8c4fcf57101a3195f4f53f7b010b6e153b9b0977bb1a3f91acddf691"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@livekit/mutex",
+  "version": "1.1.1",
+  "tarball": "https://registry.npmjs.org/@livekit/mutex/-/mutex-1.1.1.tgz",
+  "sha256": "7351cd2b33360c1187d3f8fbf20647f4a9c6b63b26132651288677000388027a",
+  "integrity": "sha512-EsshAucklmpuUAfkABPxJNhzj9v2sG7JuzFDL4ML1oJQSV14sqrpTYnsaOudMAw9yOaW53NU3QQTlUQoRs4czw==",
+  "declared_license": "Apache-2.0",
+  "notices": [
+    "package/LICENSE"
+  ]
+}

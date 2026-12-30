@@ -1,0 +1,10 @@
+{
+  "name": "github.com/clipperhouse/displaywidth",
+  "version": "v0.11.0",
+  "h1": "h1:lBc6kY44VFw+TDx4I8opi/EtL9m20WSEFgwIwO+UVM8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "fcdcc889a11c39c73d36019b838af41b418eb7811af12b746ace40c3074bb96c"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/lithammer/shortuuid/v4",
+  "version": "v4.3.0",
+  "h1": "h1:XRr80OYPOlqxgnCv2/iuElkl/ZtXtPtLKk2AvpXGdWA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "d2e98cf1530c13d97df36a890831a2a1adb0a4580af192b6477bdac7f7af2461"
+  },
+  "license": "MIT"
+}

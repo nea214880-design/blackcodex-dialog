@@ -1,0 +1,35 @@
+# Inert STEP FRAGMENT, deliberately outside .github/workflows. Do not copy unchanged.
+# Only after written provider approval and owner authorization: append within the actual
+# GitHub-hosted release build workflow, on a protected reviewed tag, no PRs, no
+# arbitrary artifact URL/path/build ID and no self-hosted job anywhere in its chain.
+# The build must first place the NEWLY BUILT installer in the designated release folder.
+# Give trusted submitter only. The SignPath signing policy MUST enforce a manual approver.
+# Required job permissions: actions: read, contents: read. No release publishing step.
+- name: Stage one reviewed installer from the current build
+  shell: bash
+  run: |
+    set -euo pipefail
+    src="$RUNNER_TEMP/dialog-win-out/DIALOG-0.8.0-rc.1-Windows-x64-Setup-UNSIGNED.exe"
+    test -f "$src" && test ! -L "$src"
+    test ! -e "$RUNNER_TEMP/signpath-input"
+    mkdir -m 700 "$RUNNER_TEMP/signpath-input"
+    cp -- "$src" "$RUNNER_TEMP/signpath-input/"
+- name: Upload single installer; GitHub wraps it in an artifact ZIP
+  id: upload-installer
+  uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+  with:
+    name: dialog-08-rc1-installer-signpath-input
+    path: ${{ runner.temp }}/signpath-input/DIALOG-0.8.0-rc.1-Windows-x64-Setup-UNSIGNED.exe
+    if-no-files-found: error
+    retention-days: 7
+- name: Request signature under the approved installer-only configuration
+  uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+  with:
+    api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+    organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+    project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+    signing-policy-slug: ${{ vars.SIGNPATH_RELEASE_POLICY }}
+    artifact-configuration-slug: dialog-08-rc1-nsis-outer-only
+    github-artifact-id: ${{ steps.upload-installer.outputs.artifact-id }}
+    wait-for-completion: true
+    output-artifact-directory: ${{ runner.temp }}/dialog-signed-installer

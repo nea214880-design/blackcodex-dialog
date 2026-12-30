@@ -1,0 +1,10 @@
+{
+  "name": "github.com/spf13/cast",
+  "version": "v1.10.0",
+  "h1": "h1:h2x0u2shc1QuLHfxi+cTJvs30+ZAHOGRic8uyGTDWxY=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "feb6d17a0e7a64e5ab0f7e2b0e0ee3e69c1a6396626fd554dc0cddaa06851b44"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/hashicorp/golang-lru",
+  "version": "v1.0.2",
+  "h1": "h1:dV3g9Z/unq5DpblPpw+Oqcv4dU/1omnb4Ok8iPY6p1c=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "6c7088eb877b5d7e6e0e9d27e822ea25fcda2e83f9eba59bb5f1418a656796e0"
+  },
+  "license": "MPL-2.0"
+}

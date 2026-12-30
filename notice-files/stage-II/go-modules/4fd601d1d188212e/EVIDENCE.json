@@ -1,0 +1,10 @@
+{
+  "name": "github.com/clipperhouse/uax29/v2",
+  "version": "v2.7.0",
+  "h1": "h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJv2v7Vk=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "07e9e3daaccc707c9b7d535ed1405a65d37919fdd42197fe55e68820e974688c"
+  },
+  "license": "MIT"
+}

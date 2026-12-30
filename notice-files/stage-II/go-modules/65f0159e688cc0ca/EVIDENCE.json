@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pion/rtp",
+  "version": "v1.10.6",
+  "h1": "h1:1qs356bmniSc89gTF1KFdI0kej7qTdIUSnHOXu3P2EY=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+  },
+  "license": "MIT"
+}

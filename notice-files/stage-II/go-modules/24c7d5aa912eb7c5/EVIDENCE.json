@@ -1,0 +1,10 @@
+{
+  "name": "github.com/d5/tengo/v2",
+  "version": "v2.17.0",
+  "h1": "h1:BWUN9NoJzw48jZKiYDXDIF3QrIVZRm1uV1gTzeZ2lqM=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "7150e12a44e955941375688e0abaf7a49dc9f675826ea87c310a16f8ae660516"
+  },
+  "license": "MIT"
+}

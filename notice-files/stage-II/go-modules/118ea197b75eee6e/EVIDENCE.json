@@ -1,0 +1,10 @@
+{
+  "name": "github.com/smallstep/pkcs7",
+  "version": "v0.2.3",
+  "h1": "h1:bhoQ3TeZmdoXTatcwxCbk+FMcdsyr0gYrrW2Xq2qr+s=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "d01c6d371866b3c7a1a7e20994d88d2ce83f22974ec6d3596a6125b44495813d"
+  },
+  "license": "MIT"
+}

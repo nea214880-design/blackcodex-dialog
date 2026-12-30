@@ -1,0 +1,10 @@
+{
+  "name": "github.com/urfave/negroni/v3",
+  "version": "v3.1.2",
+  "h1": "h1:pi/E2QJqdb+cEHYFxIyiBRwnYwy+/TlvTcmy2tb9m6w=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "4cef76d2221c434b0ea9c28767958deea7126ad51eb67562133048f782389985"
+  },
+  "license": "MIT"
+}

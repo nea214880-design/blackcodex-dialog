@@ -1,0 +1,10 @@
+{
+  "name": "github.com/munnerz/goautoneg",
+  "version": "v0.0.0-20191010083416-a7dc8b61c822",
+  "h1": "h1:C3w9PqII01/Oq1c1nUAm88MOHcQC9l5mIlSMApZMrHA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "aa1376b9bc5dea6f30cdefde40c176a254f247d2814d0a9929395138631b2ae0"
+  },
+  "license": "BSD-3-Clause"
+}

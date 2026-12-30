@@ -1,0 +1,10 @@
+{
+  "name": "github.com/fxamacker/cbor/v2",
+  "version": "v2.9.4",
+  "h1": "h1:xwjVlxEMR3S605oUlgBjKLTTeGFciYPGYCtF/35LKGo=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "78cad457d5ea7318230f3d969d4cdf29cef45524a1fc8ca3a97646da1ad7a841"
+  },
+  "license": "MIT"
+}

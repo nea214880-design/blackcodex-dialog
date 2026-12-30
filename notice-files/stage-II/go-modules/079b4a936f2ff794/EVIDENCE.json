@@ -1,0 +1,10 @@
+{
+  "name": "github.com/dennwc/iters",
+  "version": "v1.2.2",
+  "h1": "h1:XH2/Etihiy9ZvPOVCR+icQXeYlhbvS7k0qro4x/2qQo=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c3598286cf0a3c093d47e28bb058ca21fe90fc78971c7b8943c35c55bfcef7f9"
+  },
+  "license": "MIT"
+}

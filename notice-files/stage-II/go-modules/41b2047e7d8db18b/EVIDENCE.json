@@ -1,0 +1,10 @@
+{
+  "name": "github.com/bits-and-blooms/bitset",
+  "version": "v1.25.0",
+  "h1": "h1:0Ro0qF4abCkM6SqWPVj29sFhAbMPAZpaDD7xhJ10beM=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "409ae7da5df143584d1ae1e94bd0f1d5b3b2d134d1e354cf3160cdbf263849d1"
+  },
+  "license": "BSD-3-Clause"
+}

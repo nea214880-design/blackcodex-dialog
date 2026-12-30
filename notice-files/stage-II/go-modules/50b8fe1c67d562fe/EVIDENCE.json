@@ -1,0 +1,11 @@
+{
+  "name": "github.com/livekit/mediatransportutil",
+  "version": "v0.0.0-20261116220501-6af81419a977",
+  "h1": "h1:Pe6Hmo7ZWuTiCNHuRqc/7DDRn4MQjNBO6EcQcmaeRhA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "6d0f7c5e0deb284362296c5da110dd353831da2e67ca77cb5abc051b951b0fac"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mdlayher/socket",
+  "version": "v0.6.1",
+  "h1": "h1:M7uj2NtuujUY4mYr1C57NmfNiRHbkKpnBxO856lsc3A=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.md": "7ac20f598f63dfd35c7c6c3844073af0bebfa436cfe58b91af9ac17cd727ea42"
+  },
+  "license": "MIT"
+}

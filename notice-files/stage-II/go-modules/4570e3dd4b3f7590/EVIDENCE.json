@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pion/mdns/v2",
+  "version": "v2.2.2",
+  "h1": "h1:qq9Kj3PnjF0mfSwd8Icu0CXy5aoYdQKnNUIsGPeUpgk=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "83e4dd21429a91fb7cea67a476032a9641425e5355df2e0f589a738b6ec9fd2c"
+  },
+  "license": "MIT"
+}

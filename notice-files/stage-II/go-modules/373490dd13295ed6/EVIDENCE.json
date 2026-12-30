@@ -1,0 +1,10 @@
+{
+  "name": "github.com/chzyer/readline",
+  "version": "v1.5.1",
+  "h1": "h1:upd/6fQk4src78LMRzh5vItIt361/o4uq553V8B5sGI=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "3e07c02046bf3c2a73f060636997e0323dbe92a2d4ba43ef9e6b05a1031ae4c4"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/dunglas/httpsfv",
+  "version": "v1.1.1",
+  "h1": "h1:HoSs101zIE9I23DlqlmljJ/OIi7ILwrH347pXhRZdxI=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "2a5341732bde88aeb3b066492df6e15bf10d082761f9e3a251236ce80419d6ba"
+  },
+  "license": "BSD-3-Clause"
+}

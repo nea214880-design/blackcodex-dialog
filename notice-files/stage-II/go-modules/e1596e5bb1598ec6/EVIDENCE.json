@@ -1,0 +1,10 @@
+{
+  "name": "google.golang.org/api",
+  "version": "v0.298.0",
+  "h1": "h1:YW18RkHBMZBA1ergX0m4biagzgbiPTb2uTsRsDPWNRY=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "110244b02140866ee37d17fa7449436a377ec3b85a481fbb208f4c87964382de"
+  },
+  "license": "BSD-3-Clause"
+}

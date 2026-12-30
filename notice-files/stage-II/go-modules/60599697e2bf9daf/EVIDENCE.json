@@ -1,0 +1,11 @@
+{
+  "name": "github.com/prometheus/procfs",
+  "version": "v0.23.0",
+  "h1": "h1:ad+S6FTkzwaMgacKLM5h6bNKExS+DMH0YiUwXItH/o4=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "497fcdb9fae55924c12f55f05cbe83a096662e5c591d79b74e4a8f23bab5ffee"
+  },
+  "license": "Apache-2.0"
+}

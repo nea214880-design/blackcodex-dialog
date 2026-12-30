@@ -1,0 +1,10 @@
+{
+  "name": "github.com/thoas/go-funk",
+  "version": "v0.9.3",
+  "h1": "h1:7+nAEx3kn5ZJcnDm2Bh23N2yOtweO14bi//dvRtgLpw=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "ab1d9bc52e58c23d7be727e33ddb9498014dc273522525b7a5d639483e104845"
+  },
+  "license": "MIT"
+}

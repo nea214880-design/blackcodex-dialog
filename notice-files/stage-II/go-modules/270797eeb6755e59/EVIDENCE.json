@@ -1,0 +1,10 @@
+{
+  "name": "buf.build/go/protoyaml",
+  "version": "v0.8.0",
+  "h1": "h1:n6q7ygZTZo4kLzKXsymkiLharUgHfd507Ymi4t5xhY8=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "de29af064d46f3c67f591f508499d595dc71a75d5ba64a2ed2e76af2847d7b3f"
+  },
+  "license": "Apache-2.0"
+}

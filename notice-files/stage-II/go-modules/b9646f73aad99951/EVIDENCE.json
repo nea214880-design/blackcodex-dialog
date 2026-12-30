@@ -1,0 +1,10 @@
+{
+  "name": "github.com/manifoldco/promptui",
+  "version": "v0.9.0",
+  "h1": "h1:3V4HzJk1TtXW1MTZMP7mdlwbBpIinw3HztaIlYthEiA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.md": "05a3af14dd6f2e357727c4d445660072be70b11e7c27b9dc735c9de4bb65ddcb"
+  },
+  "license": "BSD-3-Clause"
+}

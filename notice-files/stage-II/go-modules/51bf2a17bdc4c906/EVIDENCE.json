@@ -1,0 +1,10 @@
+{
+  "name": "github.com/dustin/go-humanize",
+  "version": "v1.1.0",
+  "h1": "h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "a973b4498c13eb74baa2a8e5c351426a6826f2fcdd909916dbe53ee2e755fd71"
+  },
+  "license": "MIT"
+}

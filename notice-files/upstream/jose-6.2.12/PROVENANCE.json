@@ -1,0 +1,11 @@
+{
+  "name": "jose",
+  "version": "6.2.12",
+  "tarball": "https://registry.npmjs.org/jose/-/jose-6.2.12.tgz",
+  "sha256": "32d9da2aaa0e110cacef2ae21e8dae866201f1428424f839001085fe7351ebfe",
+  "integrity": "sha512-9NiFmJEex0sy2Dk58j2UGBSHgUs2ypF9eZSu4L6vjOX3Dp96Sw1F3uL+H+D1sx02jZZdzUT0HgvCy59CuvXcWw==",
+  "declared_license": "MIT",
+  "notices": [
+    "package/LICENSE.md"
+  ]
+}

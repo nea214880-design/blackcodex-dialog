@@ -1,0 +1,10 @@
+{
+  "name": "github.com/smallstep/nosql",
+  "version": "v0.8.0",
+  "h1": "h1:FBTCUfKPmWYbrozW+RBKu+fnvbn+zr5rVli/XB4Jp4A=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "f32684fdc4a08d433c818514dff0fa2d6a212e16359a6ba522f05b1b0f9470b5"
+  },
+  "license": "Apache-2.0"
+}

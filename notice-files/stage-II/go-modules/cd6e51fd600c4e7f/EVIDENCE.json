@@ -1,0 +1,10 @@
+{
+  "name": "github.com/cloudflare/circl",
+  "version": "v1.6.5",
+  "h1": "h1:O64F26HEqNhznd/hrC5KZXVKYuKM2rx4deZDTc4ihQA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "b0da1764fe4d13d610b695536fc3f2ebc362482d053a1cd258e36975bc6b97a7"
+  },
+  "license": "BSD-3-Clause"
+}

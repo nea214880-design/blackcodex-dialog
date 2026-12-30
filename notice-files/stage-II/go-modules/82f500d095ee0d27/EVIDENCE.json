@@ -1,0 +1,10 @@
+{
+  "name": "github.com/nlnwa/whatwg-url",
+  "version": "v0.6.2",
+  "h1": "h1:jU61lU2ig4LANydbEJmA2nPrtCGiKdtgT0rmMd2VZ/Q=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "license": "Apache-2.0"
+}

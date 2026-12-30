@@ -1,0 +1,10 @@
+{
+  "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+  "version": "v1.47.0",
+  "h1": "h1:aXZXsZ012wOgVkqaiQv+Z/d8V0xKjmg70F6m4CE94lc=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "1ae07514be1d7bb33f0698f8d91fb51b8b9fe1463157ec1c72081a49b9bc6f40"
+  },
+  "license": "Apache-2.0"
+}

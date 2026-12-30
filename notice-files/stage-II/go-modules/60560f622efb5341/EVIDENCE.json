@@ -1,0 +1,10 @@
+{
+  "name": "cel.dev/cel-go",
+  "version": "v0.32.0",
+  "h1": "h1:irvpFKr5EuGPyxeME03ERh0rii1TX+BDAnB9eL3IvNk=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "4cdb9af102dfbb0ca03d87d6f650a505df098646a4080f4665b389ad9c6caa02"
+  },
+  "license": "Apache-2.0"
+}

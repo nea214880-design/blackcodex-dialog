@@ -1,0 +1,10 @@
+{
+  "name": "github.com/florianl/go-tc",
+  "version": "v0.4.8",
+  "h1": "h1:hgmakUX1Nm0Ba1I0ZkbUl9CH6HbRwqSiwipnpmYp3Es=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "94db98a1db8098f3082b29c762568f5a07e0dc381158e19698ccbc1e94419ee0"
+  },
+  "license": "MIT"
+}

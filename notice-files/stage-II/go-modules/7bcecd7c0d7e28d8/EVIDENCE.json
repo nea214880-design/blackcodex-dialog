@@ -1,0 +1,10 @@
+{
+  "name": "github.com/DeRuina/timberjack",
+  "version": "v1.4.8",
+  "h1": "h1:V7SIoCzkyWD93WmyKECSX+tMu/hLqQQvptlhEsbBIhI=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "d64d73b7e2ffc460053728197c024cc67927f8dd784cb98a058ce6d76479dd40"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,37 @@
+:root {
+ color-scheme:light dark;
+ --paper:#f8fbff;--fg:#1a293e;--mut:#52647e;--line:#c7d7e9;--brand:#2856c9;--badge:#dce7f7;--focus:#2856c9;
+ font: 14px "Segoe UI",sans-serif;
+}
+:root[data-theme=dark]{color-scheme:dark;--paper:#17243b;--fg:#eef6ff;--mut:#b8cae3;--line:#51668b;--brand:#abc7fc;--badge:#314566;--focus:#b2ccff}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--paper:#17243b;--fg:#eef6ff;--mut:#b8cae3;--line:#51668b;--brand:#abc7fc;--badge:#314566;--focus:#b2ccff}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:transparent;color:var(--fg)}
+#ring{width:100%;height:100%;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 15px;display:grid;grid-template-rows:40px 54px 25px 1fr}
+#ring header{display:grid;gap:3px;align-content:start;color:var(--mut);font-size:12px}
+.brand{font-size:10px;font-weight:700;letter-spacing:1.9px;color:var(--brand)}
+.identity{display:flex;align-items:center;gap:10px;min-width:0}
+.identity strong,.speaker-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.identity strong{font-size:18px}
+.avatar{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--badge);color:var(--fg);overflow:hidden;flex:none;font-weight:650}
+.avatar img{position:absolute;width:100%;height:100%;object-fit:cover}
+#consent{font-size:11px;color:var(--mut);margin:0;align-self:center}
+.actions{grid-row:4;display:flex;justify-content:center;align-items:center;gap:38px}
+.actions button{display:grid;gap:4px;justify-items:center;align-content:center;min-width:88px;border:0;background:transparent;color:var(--fg);font:inherit;font-size:12px;border-radius:8px;cursor:pointer}
+.actions svg{width:43px;height:43px;padding:11px;fill:none;stroke:#fff;stroke-width:1.7;border-radius:50%;transition:background-color 120ms}
+.accept svg{background:#187644}.accept:hover svg,.accept:active svg{background:#115833}.decline svg{background:#a13b42}.decline:hover svg,.decline:active svg{background:#803037}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}button:disabled{opacity:.55}
+#speakers{--av:30px;--wav:80px;--font:14px;margin:0;list-style:none;padding:4px;display:grid;align-content:center;gap:6px;user-select:none;pointer-events:none}
+[data-size=small] #speakers{--av:24px;--wav:64px;--font:12px}
+[data-size=large] #speakers{--av:36px;--wav:96px;--font:16px}
+#speakers li{min-width:0;display:grid;grid-template-columns:var(--av) minmax(0,max-content) var(--wav);align-items:center;gap:8px;color:#fff;background:transparent}
+#speakers .avatar{width:var(--av);height:var(--av);font-size:calc(var(--font) * .8);background:#263b57;color:#fff;border:1px solid #7894b0}
+#speakers .speaker-name{font:600 var(--font)/1.3 "Segoe UI",sans-serif;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-shadow:0 1px 1px #17263b,-1px 0 #17263b,1px 0 #17263b}
+.voice-wave{display:block;width:var(--wav);height:var(--av);overflow:visible;stroke:#5AA9E6;stroke-width:1.75;stroke-linecap:round;fill:none}
+@media(prefers-reduced-motion:reduce){.actions svg{transition:none}}
+
+/* Каллиграф: local font from the already isolated native protocol. */
+@font-face{font-family:Onest;src:url('dialog-native://panel/Onest-Variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+:root{font-family:Onest,"Segoe UI",sans-serif;letter-spacing:normal;font-weight:400}
+.brand{font-size:12px;letter-spacing:.3px;font-weight:700}.identity strong{font-size:16px;font-weight:600}.actions button{font-size:14px;font-weight:500}#consent{font-size:12px}#speakers .speaker-name{font-family:Onest,"Segoe UI",sans-serif}

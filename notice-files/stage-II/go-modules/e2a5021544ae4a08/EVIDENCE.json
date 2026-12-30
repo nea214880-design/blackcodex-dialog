@@ -1,0 +1,10 @@
+{
+  "name": "github.com/olekukonko/cat",
+  "version": "v0.0.0-20250911104152-50322a0618f6",
+  "h1": "h1:zrbMGy9YXpIeTnGj4EljqMiZsIcE09mmF8XsD5AYOJc=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "6b2a3fd39696e823479c310d353d30ba32d3c3de7c975c6b5d0718b989082099"
+  },
+  "license": "MIT"
+}

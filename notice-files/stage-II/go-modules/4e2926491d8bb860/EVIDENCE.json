@@ -1,0 +1,11 @@
+{
+  "name": "github.com/prometheus/client_golang",
+  "version": "v1.24.1",
+  "h1": "h1:JnJkREXzWxUdCuPFpIWZiPispT9xVV59uiuyR2bPlnU=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "NOTICE": "8548bfb2bc1913396df38c548a6ec60b8dbcac3b0800485a40569c8bdd184471"
+  },
+  "license": "Apache-2.0"
+}

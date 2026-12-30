@@ -1,0 +1,10 @@
+{
+  "name": "github.com/BurntSushi/toml",
+  "version": "v1.6.0",
+  "h1": "h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "COPYING": "d21cb1c60785d6d3a84a7059323ccafc45c645b1bbda281c76a62d66ad2d7dc3"
+  },
+  "license": "MIT"
+}

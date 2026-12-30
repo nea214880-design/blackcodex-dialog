@@ -1,0 +1,10 @@
+{
+  "name": "go.uber.org/multierr",
+  "version": "v1.11.0",
+  "h1": "h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE.txt": "dcdabe03bef2382a130640d1c3a4cd5ec42aba1035095c38272fde694eb72405"
+  },
+  "license": "MIT"
+}

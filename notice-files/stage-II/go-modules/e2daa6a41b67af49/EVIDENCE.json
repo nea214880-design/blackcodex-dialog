@@ -1,0 +1,10 @@
+{
+  "name": "github.com/mgutz/ansi",
+  "version": "v0.0.0-20200706080929-d51e80ef957d",
+  "h1": "h1:5PJl274Y63IEHC+7izoQE9x6ikvDFZS2mDVS3drnohI=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "66e8a6491399ee36b111ba6df0af68ee82b375fb6fbfd54c8382c9dc3fbd9c9a"
+  },
+  "license": "MIT"
+}

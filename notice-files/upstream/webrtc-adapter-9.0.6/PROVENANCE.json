@@ -1,0 +1,11 @@
+{
+  "name": "webrtc-adapter",
+  "version": "9.0.6",
+  "tarball": "https://registry.npmjs.org/webrtc-adapter/-/webrtc-adapter-9.0.6.tgz",
+  "sha256": "361e50645a020ab2f598b5ea740ab81e49db32a22e1c588ecfde36ce874b428e",
+  "integrity": "sha512-CHbl2ZQbxx164IgWRgzJno4hWtM4tFbRam1QfI3Yxhs3w/DvqluVxVWeXs3oL5/fbGkSNLKo0Ty5MgUWceNhog==",
+  "declared_license": "BSD-3-Clause",
+  "notices": [
+    "package/LICENSE.md"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "github.com/josharian/native",
+  "version": "v1.1.0",
+  "h1": "h1:uuaP0hAbW7Y4l0ZRQ6C9zfb7Mg1mbFKry/xzDAfmtLA=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "license": "ad2395352be6234aaee97b4c99eb2b290c81022c08238cdee45ed0b47ed18651"
+  },
+  "license": "MIT"
+}

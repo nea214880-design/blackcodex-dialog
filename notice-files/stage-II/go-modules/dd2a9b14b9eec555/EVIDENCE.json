@@ -1,0 +1,10 @@
+{
+  "name": "github.com/pandatix/go-abnf",
+  "version": "v0.5.5",
+  "h1": "h1:EXex5KkRQx4Dm6GnpAcQnIMBs9KiK0uf8p/wq+4t9PM=",
+  "evidence": "exact module zip vs embedded Go h1",
+  "files": {
+    "LICENSE": "4467072460941f0be5e9d4d2d6c1e6c33f20aca2f7cbb0bcfa0ae96382c76ec0"
+  },
+  "license": "MIT"
+}
