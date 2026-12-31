@@ -5,9 +5,9 @@
   "metadata": {
     "component": {
       "type": "application",
-      "bom-ref": "dialog:source:0.8-first50",
-      "name": "BLACK CODEX DIALOG (First 50 candidate, source only)",
-      "version": "0.8-first50",
+      "bom-ref": "dialog:source:0.8.0-beta.3",
+      "name": "BLACK CODEX DIALOG (First 50 beta, source only)",
+      "version": "0.8.0-beta.3",
       "licenses": [
         {
           "license": {
@@ -23,11 +23,11 @@
       },
       {
         "name": "dialog:source_input_files",
-        "value": "199"
+        "value": "200"
       },
       {
         "name": "dialog:source_inputs_sha256",
-        "value": "566571f73444bb9b23b5e8389dcf3bae88e73cf2a03d587e50d3534f8443f062"
+        "value": "841984e9c8c53066e8e9acaa4880807dfdeb0eff1ae123b3251b3320554a5a74"
       }
     ]
   },
@@ -5032,7 +5032,7 @@
       ]
     },
     {
-      "ref": "dialog:source:0.8-first50",
+      "ref": "dialog:source:0.8.0-beta.3",
       "dependsOn": [
         "asset:desktop/assets/dialog-unread.png",
         "asset:desktop/assets/dialog.ico",
@@ -5637,7 +5637,7 @@
     {
       "aggregate": "incomplete",
       "assemblies": [
-        "dialog:source:0.8-first50"
+        "dialog:source:0.8.0-beta.3"
       ]
     }
   ]

@@ -24,14 +24,28 @@ for x in [stage,out]:
  if x.exists() and any(x.iterdir()):sys.exit('Refusing to overwrite nonempty '+str(x))
  x.mkdir(parents=True,exist_ok=True)
 payload=stage/'payload';payload.mkdir()
+# Windows 10/11 x64 supplies its own D3D compiler. Never redistribute the SDK
+# DLL from the Electron cache, modify system files, or download a fallback.
+# Changing the exact upstream archive or missing/duplicate vendor DLL is fail-closed.
+system_d3d_omitted=0
 with zipfile.ZipFile(args.runtime) as z:
  for i in z.infolist():
   f=Path(i.filename)
   if f.is_absolute() or '..' in f.parts or stat.S_ISLNK(i.external_attr>>16):sys.exit('Unsafe ZIP entry')
   if i.is_dir():continue
   if i.filename=='resources/default_app.asar':continue
+  if f.name.lower()=='d3dcompiler_47.dll':
+   if f.as_posix()!='d3dcompiler_47.dll' or system_d3d_omitted:
+    sys.exit('Unexpected D3D compiler ZIP path or duplicate')
+   if hashlib.sha256(z.read(i)).hexdigest()!='f5c95e919b4ffa1ac71049cd45b9f986d2965e6888395ca2806337985334fa56':
+    sys.exit('Unknown upstream Microsoft DLL')
+   system_d3d_omitted+=1
+   continue
   dest=payload/f;dest.parent.mkdir(parents=True,exist_ok=True)
   with z.open(i) as a,dest.open('wb') as b:shutil.copyfileobj(a,b)
+if system_d3d_omitted!=1 or any(x.name.lower()=='d3dcompiler_47.dll' for x in payload.rglob('*')):
+ sys.exit('System D3D packaging expectation not met')
+print('SYSTEM_D3D: proprietary SDK DLL not included in payload; native supported Windows system required')
 subprocess.run(['node',str(root/'packaging/brand.mjs'),str(payload/'electron.exe'),str(payload/'BlackCodexDialog.exe'),str(root/'assets/dialog.ico')],check=True)
 (payload/'electron.exe').unlink()
 app=payload/'resources/app';app.mkdir(parents=True,exist_ok=True)
@@ -61,7 +75,7 @@ shutil.copytree(root/'LEGAL',payload/'licenses'/'build-tools')
 shutil.copy2(project/'LICENSE',payload/'LICENSE-DIALOG.txt')
 shutil.copy2(project/'COPYRIGHT.md',payload/'licenses/COPYRIGHT-DIALOG.md')
 shutil.copy2(root/'DESKTOP-RU.md',payload/'README-RU.md')
-notice=payload/'THIRD-PARTY-NOTICES.txt';notice.write_text('DIALOG 0.8.0-beta.2: project-owned code AGPL-3.0-only (LICENSE-DIALOG.txt); exact app source resources/app. Electron '+ver+' (MIT), Chromium and bundled libraries: LICENSE and LICENSES.chromium.html. Electron upstream source https://github.com/electron/electron/tree/v45.8.3. Onest Variable (OFL-1.1): resources/app/native/Onest-OFL.txt. FFmpeg LGPL-2.1-or-later / Opus BSD license & patent terms: media-source/. Both corresponding source archives, attribution and replacement instructions are inside that directory. You may replace ffmpeg.dll with an ABI-compatible modified build, and reverse engineer for debugging such modifications under the LGPL. Build-time resedit / pe-library (MIT) and NSIS credits: licenses/build-tools. See packaging-source/ for project packaging scripts. Unsigned; no updater or plugin download.\n',encoding='utf-8')
+notice=payload/'THIRD-PARTY-NOTICES.txt';notice.write_text('DIALOG 0.8.0-beta.3: project-owned code AGPL-3.0-only (LICENSE-DIALOG.txt); exact app source resources/app. Electron '+ver+' (MIT), Chromium and bundled libraries: LICENSE and LICENSES.chromium.html. Electron upstream source https://github.com/electron/electron/tree/v45.8.3. Onest Variable (OFL-1.1): resources/app/native/Onest-OFL.txt. FFmpeg LGPL-2.1-or-later / Opus BSD license & patent terms: media-source/. Both corresponding source archives, attribution and replacement instructions are inside that directory. You may replace ffmpeg.dll with an ABI-compatible modified build, and reverse engineer for debugging such modifications under the LGPL. Build-time resedit / pe-library (MIT) and NSIS credits: licenses/build-tools. See packaging-source/ for project packaging scripts. Unsigned; no updater or plugin download. The proprietary Microsoft SDK D3DCompiler_47.dll is intentionally omitted. Requires supported Windows x64 system-provided D3D compiler, with no system DLL changes or fallback download.\n',encoding='utf-8')
 # Editable application JS/HTML/CSS/assets are present unminified in resources/app.
 # Ship DIALOG-specific packager sources and companion instructions as well.
 ps=payload/'packaging-source';(ps/'desktop'/'packaging').mkdir(parents=True)
@@ -79,14 +93,14 @@ func=lambda path:'$INSTDIR\\'+str(path.relative_to(payload)).replace('/','\\')
 dirs=sorted([x for x in payload.rglob('*') if x.is_dir()],key=lambda x:len(x.parts))
 undirs.write_text('\n'.join('!insertmacro NoJunction "'+func(x)+'" nochange' for x in dirs)+'\n','utf8')
 un.write_text('\n'.join('Delete "'+func(x)+'"' for x in sorted(payload.rglob('*')) if x.is_file())+'\n'+'\n'.join('RMDir "'+func(x)+'"' for x in reversed(dirs))+'\n','utf8')
-installer=out/'DIALOG-0.8.0-beta.2-Windows-x64-Setup-UNSIGNED.exe'
+installer=out/'DIALOG-0.8.0-beta.3-Windows-x64-Setup-UNSIGNED.exe'
 subprocess.run([args.makensis,'-V2','-DOUTPUT='+str(installer),'-DICON_FILE='+str(root/'assets/dialog.ico'),'-DPAYLOAD='+str(payload),'-DUNFILES='+str(un),'-DUNDIRS='+str(undirs),str(root/'packaging/installer.nsi')],check=True)
 # Keep installed payload untouched. Create a separate portable package, differing
 # only by its trusted, packaged channel metadata (not command-line flags).
 portable_pkg=json.loads((app/'package.json').read_text());portable_pkg['dialogDistribution']='portable'
 package_bytes=(json.dumps(portable_pkg,ensure_ascii=False,indent=2)+'\n').encode()
 files=[x for x in sorted(payload.rglob('*')) if x.is_file() and x.name!='PAYLOAD-SHA256.txt']
-portable=out/'DIALOG-0.8.0-beta.2-Windows-x64-Portable-UNSIGNED.zip'
+portable=out/'DIALOG-0.8.0-beta.3-Windows-x64-Portable-UNSIGNED.zip'
 with zipfile.ZipFile(portable,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
  hashes=[]
  for x in files:

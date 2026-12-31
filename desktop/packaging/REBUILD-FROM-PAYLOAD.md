@@ -13,3 +13,5 @@ export NSISDIR="$(cd ../nsis-tools/root/usr/share/nsis && pwd)"
 python3 scripts/build-windows.py --runtime ../electron-v45.8.3-win32-x64.zip --out ../windows-output --stage ../windows-stage --makensis "$(cd ../nsis-tools/root/usr/bin && pwd)/makensis"
 ```
 For the external runtime use Electron's official source tag v45.8.3, its DEPS, Chromium and upstream build instructions. The media-source folder carries FFmpeg/Opus components and release-specific build/provenance notes. The end-user system must permit installation and use; never disable Windows security. Full Chromium/Windows build toolchains are not bundled. Bit-identical Windows PE output is not claimed.
+
+The packager verifies and deliberately omits the app-local Microsoft SDK D3DCompiler_47.dll from the exact upstream archive. The resulting package uses the D3D compiler supplied by supported Windows 10/11 x64, with no fallback download or system modification. Acceptance must observe the native system DLL path/signature and working hardware graphics; the build alone is not proof of runtime compatibility.

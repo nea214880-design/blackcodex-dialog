@@ -38,3 +38,26 @@ assert m.m.cpu_ticks()[0]>0
 # No network or Docker; just read the current host's Linux counters.
 host=m.m.host_stats(base,m.m.cpu_ticks());assert host['ram_bytes']>0 and host['slot_available_bytes']>0
 print('LOCAL_PROC_FILESYSTEM_READ_PASS')
+
+# Execute the actual aggregate wrapper with an in-process fake spawn, not Docker
+# or LiveKit. Only the two exact verified runtime Node locations may dispatch.
+import os,subprocess
+fixture = """
+const cpFixture=require('node:child_process');
+cpFixture.spawnSync=(bin,args,opts)=>{
+ if(bin!==process.env.DIALOG_LK_NODE || JSON.stringify(args)!=='["/runtime/lk-bridge.cjs"]')process.exit(91);
+ const job=JSON.parse(opts.input);
+ if(job.action!=='inspect'||job.key!=='fixture-key'||job.secret!=='fixture-secret'||opts.env.DIALOG_LK_SECRET)process.exit(92);
+ return {status:0,stdout:JSON.stringify({rooms:[{participants:[{cameraTracks:1,screenTracks:2,screenAudioTracks:1}]}]})};
+};
+"""
+wanted={'rooms':1,'participants':1,'camera_tracks':1,'screen_tracks':2,'screen_audio_tracks':1,'rooms_with_camera':1,'rooms_with_screen':1}
+for binary in ('/usr/local/bin/node','/usr/bin/node','node','/tmp/node','/usr/bin/node/', '/usr/bin/../bin/node',''):
+    env={'PATH':os.environ.get('PATH','/usr/bin:/bin'),'DIALOG_LK_NODE':binary,
+         'DIALOG_LK_URL':'ws://127.0.0.1:7880','DIALOG_LK_BRIDGE':'/runtime/lk-bridge.cjs',
+         'DIALOG_LK_KEY':'fixture-key','DIALOG_LK_SECRET':'fixture-secret'}
+    result=subprocess.run(['node','-e',fixture+m.MEDIA_JS],env=env,capture_output=True,timeout=10)
+    if binary in ('/usr/local/bin/node','/usr/bin/node'):
+        assert result.returncode==0 and m.json.loads(result.stdout)==wanted,binary
+    else:assert result.returncode==2 and not result.stdout,binary
+print('MONITOR_NODE_EXACT_PATH_ALLOWLIST_PASS')

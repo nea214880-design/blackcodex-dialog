@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.0-beta.3 — First 50 polish (source)
+- Removed only the miniature emoji overlays from the New Year Cyberraven sticker picker. Sticker artwork, emotion metadata, search, sending, recents and delivered messages are unchanged.
+- Windows distribution links are hidden unless the published-release manifest validates; when enabled the browser uses the 0.8 application protocol. The disabled source manifest does not advertise unpublished executables.
+- Updated Windows package/version metadata while preserving application IDs and the 0.8 URI. The private packaging recipe verifies and omits the app-local Microsoft SDK D3D compiler DLL; supported native Windows system resolution, graphics, and LGPL replacement/decoding still require acceptance.
+- The aggregate-only pilot monitor accepts the two exact verified Node binary locations without loosening its other guards. No auth, backend, database schema, call core or LiveKit changes.
+
 ## v0.8.0-beta.2 — First 50 (source only)
 - Add 12 New Year Cyberraven stickers to the existing shared web/desktop catalog.
 - Introduce operator-managed public beta capacity and fail-closed registration.

@@ -38,7 +38,8 @@ args.add_argument("--refresh-go-graph",action="store_true",help="refresh with th
 a=args.parse_args()
 check(not (a.check and a.refresh_go_graph), "--check never writes; refresh separately")
 ctl=txt('deploy/dialogctl.py')
-version=match(r"^RELEASE=['\"]([^'\"]+)['\"]",ctl)
+version=js('desktop/package.json')['version']
+check(re.fullmatch(r'0\.8\.0-beta\.[1-9][0-9]{0,2}',version), 'Unsupported source release version')
 top='dialog:source:'+version
 root_edges=[]
 for target,lock in [('web','frontend/package-lock.json'),('sdk','backend/livekit-sdk-lock.json'),('windows-packaging','desktop/packaging/package-lock.json')]:
@@ -151,7 +152,7 @@ d=hashlib.sha256(); nfiles=0
 for f in sorted(f for base in ('.github','backend','frontend','desktop','deploy','qa','scripts') for f in Path(base).rglob('*') if f.is_file() and not (set(f.parts)&{'node_modules','dist','__pycache__'}) and f.suffix not in ('.pyc','.pyo')):
     check(not f.is_symlink(),'Unexpected source symlink '+str(f))
     d.update(f.as_posix().encode()+b'\0'+hashlib.sha256(f.read_bytes()).digest());nfiles+=1
-doc={"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"metadata":{"component":{"type":"application","bom-ref":top,"name":"BLACK CODEX DIALOG (First 50 candidate, source only)","version":version,"licenses":[{"license":{"id":"AGPL-3.0-only"}}]},"properties":props(scope="Repository source, the three lockfiles (all platform variants), Go modules, supplied upstream assets/media source and pinned external inputs. No generated DIALOG executables, installers or image layers. Not a complete transitive bill for build toolchains or third-party source archives.",source_input_files=nfiles,source_inputs_sha256=d.hexdigest())},"components":[C[k] for k in sorted(C)],"dependencies":[{"ref":k,"dependsOn":sorted(set(v))} for k,v in sorted(edges.items())],"compositions":[{"aggregate":"incomplete","assemblies":[top]}]}
+doc={"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"metadata":{"component":{"type":"application","bom-ref":top,"name":"BLACK CODEX DIALOG (First 50 beta, source only)","version":version,"licenses":[{"license":{"id":"AGPL-3.0-only"}}]},"properties":props(scope="Repository source, the three lockfiles (all platform variants), Go modules, supplied upstream assets/media source and pinned external inputs. No generated DIALOG executables, installers or image layers. Not a complete transitive bill for build toolchains or third-party source archives.",source_input_files=nfiles,source_inputs_sha256=d.hexdigest())},"components":[C[k] for k in sorted(C)],"dependencies":[{"ref":k,"dependsOn":sorted(set(v))} for k,v in sorted(edges.items())],"compositions":[{"aggregate":"incomplete","assemblies":[top]}]}
 out=(json.dumps(doc,ensure_ascii=False,indent=2)+'\n').encode()
 p=Path('SBOM.cdx.json')
 if a.check:check(p.is_file() and p.read_bytes()==out,"SBOM differs; regenerate and review before release")

@@ -31,3 +31,8 @@ DIALOG_04_PG_BIN=/absolute/path/to/pg/bin bash qa/backend-eye-fixture.sh
 
 ## Целевая проверка First 50
 После сборки серверного runtime выполнить python3 qa/bridge-loopback-smoke.py /absolute/path/runtime/lk-bridge.cjs на проверенной версии Node. Используется реальный SDK в синтетическом loopback Twirp fixture; проверяются канонический origin, запрет перенаправлений и базовые RPC без передачи аудио/видео. Для проверки экрана входа и повторной отправки писем: в отдельной копии собрать frontend и запустить python3 qa/auth-entry-ui-mock.py с Playwright и DIALOG_CHROMIUM на sandboxed Chromium. HTTP ответы синтетические; проверка не заменяет нативную Windows-приёмку.
+
+
+### Целевая проверка интерфейса и сборщика статистики
+
+После сборки фронтенда перед изменением manifest Windows используйте локальный синтетический HTTP-тест с Playwright и Chromium (песочница включена): `python3 qa/stickers-distribution-ui-mock.py frontend/dist`. Проверяются скрытые/разрешённые ссылки, сетка стикеров, метаданные и отправка; реальных скачиваний и Windows-приёмки нет. `python3 qa/test-monitor-first50.py` — проверка агрегирования и точных путей Node с синтетическим запуском, без реального RPC LiveKit.

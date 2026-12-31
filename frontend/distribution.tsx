@@ -12,9 +12,9 @@ export function DesktopDistribution(){
    .then(r=>r.ok?r.json():null).then(m=>setDownloads(windowsDownloads(m))).catch(()=>{});
   return()=>controller.abort();
  },[]);
- if(window.dialogDesktop)return null;
+ if(window.dialogDesktop||!downloads)return null;
  return <div className="dialog-distribution" aria-label="Приложение Windows">
-   <a href="blackcodex-dialog://open" referrerPolicy="no-referrer">Открыть в приложении</a>
+   <a href="blackcodex-dialog-08://open" referrerPolicy="no-referrer">Открыть в приложении</a>
    {downloads&&<>
      <a href={downloads.portable} referrerPolicy="no-referrer">Скачать Portable x64</a>
      <a href={downloads.setup} referrerPolicy="no-referrer">Скачать Setup x64</a>

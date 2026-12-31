@@ -14,12 +14,12 @@ OutFile "${OUTPUT}"
 InstallDir "${ROOT}"
 Icon "${ICON_FILE}"
 UninstallIcon "${ICON_FILE}"
-VIProductVersion "0.8.0.2"
+VIProductVersion "0.8.0.3"
 VIAddVersionKey /LANG=1033 "ProductName" "BLACK CODEX DIALOG 0.8"
 VIAddVersionKey /LANG=1033 "FileDescription" "BLACK CODEX DIALOG 0.8 per-user installer"
 VIAddVersionKey /LANG=1033 "CompanyName" "BLACK CODEX"
-VIAddVersionKey /LANG=1033 "FileVersion" "0.8.0.2"
-VIAddVersionKey /LANG=1033 "ProductVersion" "0.8.0.2"
+VIAddVersionKey /LANG=1033 "FileVersion" "0.8.0.3"
+VIAddVersionKey /LANG=1033 "ProductVersion" "0.8.0.3"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "BLACK CODEX"
 Page instfiles
 UninstPage uninstConfirm
@@ -138,7 +138,7 @@ ClearErrors
 CreateShortcut "${LINK}" "$INSTDIR\BlackCodexDialog.exe"
 IfErrors register_fail
 WriteRegStr HKCU "${ARP}" "DisplayName" "BLACK CODEX DIALOG 0.8"
-WriteRegStr HKCU "${ARP}" "DisplayVersion" "0.8.0.2"
+WriteRegStr HKCU "${ARP}" "DisplayVersion" "0.8.0.3"
 WriteRegStr HKCU "${ARP}" "Publisher" "BLACK CODEX"
 WriteRegStr HKCU "${ARP}" "DisplayIcon" "$INSTDIR\BlackCodexDialog.exe"
 WriteRegStr HKCU "${ARP}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
@@ -173,10 +173,10 @@ SetOutPath "$TEMP"
 ReadRegStr $0 HKCU "${ARP}" "UninstallString"
 StrCmp $0 '"$INSTDIR\Uninstall.exe"' 0 nochange
 ReadRegStr $0 HKCU "${ARP}" "DisplayVersion"
-StrCmp $0 "0.8.0.2" 0 nochange
+StrCmp $0 "0.8.0.3" 0 nochange
 GetDLLVersion "$INSTDIR\BlackCodexDialog.exe" $0 $1
 StrCmp $0 8 0 nochange
-StrCmp $1 2 0 nochange
+StrCmp $1 3 0 nochange
 System::Call 'kernel32::CreateFileW(w "$INSTDIR\BlackCodexDialog.exe", i 0x40000000, i 0, p 0, i 3, i 0x80, p 0) p.r2'
 StrCmp $2 -1 locked 0
 System::Call 'kernel32::CloseHandle(p r2)'

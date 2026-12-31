@@ -1,12 +1,12 @@
 # BLACK CODEX DIALOG 0.8 — open-source beta / source only
 
-> **v0.8.0-beta.2 source beta — First 50:** email-verified public beta admission is operator controlled, starts closed, and has 50 new-user places. Includes the 12 New Year Cyberraven stickers. Windows downloads stay hidden until the accepted unsigned artifacts are published. Project web address: [dialog.blackcodexvoice.xyz](https://dialog.blackcodexvoice.xyz) (closed registration until the owner authorizes opening). One confirmation and one password-reset message were delivered in an isolated owner-observed test; no public deployment, open registration or binary approval is claimed.
+> **v0.8.0-beta.3 source beta — First 50:** email-verified public beta admission is operator controlled, starts closed, and has 50 new-user places. Includes the 12 New Year Cyberraven stickers. Windows links, including Open in the app, stay hidden until the accepted unsigned artifacts are published. Project web address: [dialog.blackcodexvoice.xyz](https://dialog.blackcodexvoice.xyz) (closed registration until the owner authorizes opening). One confirmation and one password-reset message were delivered in an isolated owner-observed test; no public deployment, open registration or binary approval is claimed.
 
 > AUTH RC: isolated Gatekeeper candidate with email verification/password recovery and refreshed auth screens. New self-service registrations require email confirmation; SMTP is disabled by default. Previous source-only and binary approval gates are not superseded. Public registration remains closed. Public deployment and real production mail configuration must pass the remaining release gates. See [release gates](docs/RELEASE-GATES.md).
 
 A self-hostable messenger for friends and small teams, with direct and group chats, voice calls and a web interface. Keep your service and message history on infrastructure you control.
 
-**v0.8.0-beta.2: source-only beta, AGPL-3.0-only.** No downloadable server packages, Docker images, Windows executables or installers are distributed in this source tree. Binary distribution and public-facing deployment remain gated; trusted code signing is pursued separately. See the [release gates](docs/RELEASE-GATES.md) before considering installation.
+**v0.8.0-beta.3: source-only beta, AGPL-3.0-only.** No downloadable server packages, Docker images, Windows executables or installers are distributed in this source tree. Binary distribution and public-facing deployment remain gated; trusted code signing is pursued separately. See the [release gates](docs/RELEASE-GATES.md) before considering installation.
 
 - Direct and group messages, contacts, reactions, stickers, attachments and image preview.
 - LiveKit-powered voice, camera and screen sharing (previously tested in 0.7; first native Portable launch and login confirmed; repeat launch blocked by SmartScreen).

@@ -1,6 +1,6 @@
 # DIALOG 0.8 — «Первые 50»: порядок допуска и наблюдения
 
-Кандидат v0.8.0-beta.2. Регистрацию не открывать до отдельной санкции владельца. Текущая закрытая бета и BLACK CODEX VOICE не изменяются в ходе подготовки.
+Версия v0.8.0-beta.3. Регистрацию не открывать до отдельной санкции владельца. Текущая закрытая бета и BLACK CODEX VOICE не изменяются в ходе подготовки.
 
 ## Ворота допуска
 
@@ -16,9 +16,9 @@
 
 Portable/Setup только после проверки нативной установки, удаления, трея, сохранения сессии, default URL и self-host, безопасности и применимых LGPL/redistribution условий. SHA-256 обоих файлов должен совпасть с проверенным комплектом. Без доверенной подписи помечать UNSIGNED. Не предлагать отключение SmartScreen/Defender.
 
-По умолчанию `frontend/public/windows-downloads.json` содержит `{"enabled":false}`; веб показывает только существующую ссылку открытия приложения. После фактической публикации обоих разрешённых артефактов v0.8.0-beta.2 сформировать manifest с полными именами файлов и SHA-256, используя verified release URL. Включение только после проверки неизменности скачанных GitHub asset hashes. Точный формат:
+По умолчанию `frontend/public/windows-downloads.json` содержит `{"enabled":false}`; веб скрывает весь блок Windows, включая ссылку открытия приложения. После фактической публикации обоих разрешённых артефактов v0.8.0-beta.3 сформировать manifest с полными именами файлов и SHA-256, используя verified release URL. Включение только после проверки неизменности скачанных GitHub asset hashes. Точный формат:
 ```json
-{"enabled":true,"tag":"v0.8.0-beta.2","portable":"DIALOG-0.8.0-beta.2-Windows-x64-Portable-UNSIGNED.zip","setup":"DIALOG-0.8.0-beta.2-Windows-x64-Setup-UNSIGNED.exe","portableSha256":"<64 lowercase hex characters>","setupSha256":"<64 lowercase hex characters>"}
+{"enabled":true,"tag":"v0.8.0-beta.3","portable":"DIALOG-0.8.0-beta.3-Windows-x64-Portable-UNSIGNED.zip","setup":"DIALOG-0.8.0-beta.3-Windows-x64-Setup-UNSIGNED.exe","portableSha256":"<64 lowercase hex characters>","setupSha256":"<64 lowercase hex characters>"}
 ```
 Шаблон намеренно не проходит проверку без реальных контрольных сумм. До публикации не менять disabled manifest. После изменения пересоздать payload manifest и проверить статический runtime; никаких загрузок напрямую из приватной папки VPS.
 

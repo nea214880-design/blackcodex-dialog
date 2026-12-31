@@ -12,7 +12,7 @@ const cp=require('node:child_process');
 const e=process.env;
 const p={url:e.DIALOG_LK_URL,key:e.DIALOG_LK_KEY,secret:e.DIALOG_LK_SECRET,action:'inspect'};
 if(!/^ws:\/\/(127\.0\.0\.1|localhost):[0-9]+$/.test(p.url||'') ||
- e.DIALOG_LK_NODE!='/usr/local/bin/node'||e.DIALOG_LK_BRIDGE!='/runtime/lk-bridge.cjs'||!p.key||!p.secret)process.exit(2);
+ !['/usr/local/bin/node','/usr/bin/node'].includes(e.DIALOG_LK_NODE)||e.DIALOG_LK_BRIDGE!='/runtime/lk-bridge.cjs'||!p.key||!p.secret)process.exit(2);
 const z=cp.spawnSync(e.DIALOG_LK_NODE,[e.DIALOG_LK_BRIDGE],{input:JSON.stringify(p),
  encoding:'utf8',timeout:6000,maxBuffer:262144,env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8',NO_PROXY:'*'}});
 if(z.error||z.status!==0)process.exit(2);
