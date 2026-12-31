@@ -53,7 +53,13 @@ def context(browser,w,h,theme,embedded=False,manifest=None,authed=False):
 
 def distribution(browser):
  good={'enabled':True,'tag':'v0.8.0-beta.3','portable':'DIALOG-0.8.0-beta.3-Windows-x64-Portable-UNSIGNED.zip','setup':'DIALOG-0.8.0-beta.3-Windows-x64-Setup-UNSIGNED.exe','portableSha256':'a'*64,'setupSha256':'b'*64}
- for label,manifest,embedded,show in [('absent',None,False,False),('disabled',{**good,'enabled':False},False,False),('malformed',{**good,'portableSha256':'broken'},False,False),('approved-fixture',good,False,True),('embedded-approved',good,True,False)]:
+ portable={k:v for k,v in good.items() if k not in ('setup','setupSha256')}
+ cases=[('absent',None,False,None),('disabled',{**good,'enabled':False},False,None),('malformed',{**good,'portableSha256':'broken'},False,None),
+        ('portable-only',portable,False,'portable'),('wrong-portable-url',{**portable,'portable':'https://example.invalid/x'},False,None),
+        ('partial-setup-sha',{**portable,'setupSha256':'b'*64},False,None),('partial-setup-name',{**portable,'setup':good['setup']},False,None),
+        ('bad-setup-url',{**good,'setup':'https://example.invalid/x'},False,None),('bad-setup-hash',{**good,'setupSha256':'bad'},False,None),
+        ('approved-fixture',good,False,'all'),('embedded-portable',portable,True,None),('embedded-approved',good,True,None)]
+ for label,manifest,embedded,show in cases:
   c,blocked,posts,hits=context(browser,1440,900,'dark',embedded=embedded,manifest=manifest);page=c.new_page();errors=[];page.on('pageerror',lambda e: errors.append(type(e).__name__))
   if embedded:page.goto(ORIGIN)
   else:
@@ -61,9 +67,14 @@ def distribution(browser):
   expect(page.get_by_role('heading',name='Вход',exact=True)).to_be_visible(timeout=5000)
   def check():
    if show:
-    a=page.get_by_role('link',name='Открыть в приложении');expect(a).to_have_attribute('href','blackcodex-dialog-08://open')
+    launch=page.get_by_role('link',name='Открыть в приложении');setup=page.get_by_role('link',name='Скачать Setup x64')
     expect(page.get_by_role('link',name='Скачать Portable x64')).to_have_attribute('href','https://github.com/nea214880-design/blackcodex-dialog/releases/download/v0.8.0-beta.3/'+good['portable'])
-    expect(page.get_by_role('link',name='Скачать Setup x64')).to_have_attribute('href','https://github.com/nea214880-design/blackcodex-dialog/releases/download/v0.8.0-beta.3/'+good['setup'])
+    if show=='all':
+     expect(launch).to_have_attribute('href','blackcodex-dialog-08://open')
+     expect(setup).to_have_attribute('href','https://github.com/nea214880-design/blackcodex-dialog/releases/download/v0.8.0-beta.3/'+good['setup'])
+    else:
+     expect(launch).to_have_count(0);expect(setup).to_have_count(0)
+     expect(page.locator('.dialog-distribution small')).to_contain_text('BlackCodexDialog.exe')
     expect(page.locator('.dialog-distribution small')).to_contain_text('UNSIGNED')
    else:
     expect(page.locator('.dialog-distribution')).to_have_count(0)

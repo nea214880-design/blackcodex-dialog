@@ -212,7 +212,7 @@ c8982c98d9269cd1e79f6b1a72ce10d32ab84b3e29c68e1684efba851d06d543  ./frontend/des
 96a0e77031a2c315d33fc3f212e3b7dd5c10016cead66c0b25248914e1fe0239  ./frontend/desk-polish.css
 b8f6ccb75432879c6beaa05fe40da97db2a95267ef995a2230683eaa659aa243  ./frontend/desktop-bridge.ts
 043bdd58e9a68f7395972d220f38fb7b662320624dc0fa70a8f11bbd9774c250  ./frontend/distribution.css
-b62b90afe674bf4647f320abf7b472dc5d89f1b344db760e88b3659ecadf8974  ./frontend/distribution.tsx
+1881ad555252438b8c06491a4b3e22259e6f6f290f4b461109547b1387db8d63  ./frontend/distribution.tsx
 624cde682731d5bfc8e89ba45579bff182dc80db37c3510ed5c777623c9ec3cd  ./frontend/expressions.css
 7fc3743c33cd091a43b2fbe92fd0d12838d7d73c7189207718ef3fbc542bc1dc  ./frontend/expressions.tsx
 86e0089864bdbb54c2e381c0fe3d43841c4b7a88b1b94520e036c5fac536ced2  ./frontend/eye-echo.css
@@ -257,7 +257,7 @@ dcef0adfe17440b87097f1c9d704415feb314ecb8e3d50e539e3d913b11d97d1  ./frontend/rea
 ae886a9fddc89134035580f5032f091e1ac08e1f66970b95a2bf356f35e6d3f7  ./frontend/tsconfig.json
 6ffff0b0933b43b1caed96142beaa3a76c69f9290bbe8f4cc5a5bbb2d10702d4  ./frontend/voice-profile.ts
 821bfc41d206247685c53fdcf882a8e28cd78403c2e8a82be50baa965c0a6972  ./frontend/wave-level.ts
-0dc4569233e92fadad60ad1955371c4261cc1f53dd83881c5617036c99a2f024  ./frontend/windows-downloads.ts
+6de2d44ee44db7ed928d76f94e8906be2c9033168f9cdf5cea5f4a3b9cce9368  ./frontend/windows-downloads.ts
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./notice-files/stage-II/Caddy-v2.11.9-LICENSE
 1071442b10993f90e3cad4edff6a3c402fac01bb1c1ddeecdf6630122ec12b39  ./notice-files/stage-II/go-modules/024fc0249f22de59/EVIDENCE.json
 5d966570d7a442d4e969892860a914e542c97f262c873baee8f0aa48e1f40212  ./notice-files/stage-II/go-modules/024fc0249f22de59/LICENSE
@@ -890,7 +890,7 @@ b9b849d1a0522cd38b816867f6e436bd4607047fe2767db6c6dec8a134eef2fa  ./qa/auth-dock
 8da98fc2a33c3419b5d174b431a840095c738d52f73ac251943bf0018bbe61e7  ./qa/auth-ui-mock.py
 2e78b2e531c3dc2d4d6e08bcbf22dba8691027792064462d2c6fb2b357b3ea39  ./qa/backend-eye-fixture.sh
 b2d91a0c34d35dc6030b88dae91f5886d1c64bbae3d61d58b63c6aa812c15025  ./qa/bridge-loopback-smoke.py
-047f2480a0697ce1c68e9ddc1d31d686aa391a6889667e9765223b0661c3f328  ./qa/stickers-distribution-ui-mock.py
+5ad739560d3981b00a0f1dfb82672e1881c51ac28e81727666f48831dbc827e9  ./qa/stickers-distribution-ui-mock.py
 dcceaa03bf1bf6376b5c695b80fdb1787e4f9a357eefb53415e8f53c391758f7  ./qa/test-auth-deploy.py
 ed0b75d856ce7d438a6e4dfb24214e487720365b8f388fb318248b448ed53003  ./qa/test-localplan.py
 3201f7e49d16cb725048b8940495c61c7c4fb72651866900f786fc16ed0f29e4  ./qa/test-monitor-first50.py

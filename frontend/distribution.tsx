@@ -14,11 +14,9 @@ export function DesktopDistribution(){
  },[]);
  if(window.dialogDesktop||!downloads)return null;
  return <div className="dialog-distribution" aria-label="Приложение Windows">
-   <a href="blackcodex-dialog-08://open" referrerPolicy="no-referrer">Открыть в приложении</a>
-   {downloads&&<>
-     <a href={downloads.portable} referrerPolicy="no-referrer">Скачать Portable x64</a>
-     <a href={downloads.setup} referrerPolicy="no-referrer">Скачать Setup x64</a>
-     <small>UNSIGNED · Windows может показать предупреждение SmartScreen. Не отключайте системную защиту.</small>
-   </>}
+   {downloads.setup&&<a href="blackcodex-dialog-08://open" referrerPolicy="no-referrer">Открыть в приложении</a>}
+   <a href={downloads.portable} referrerPolicy="no-referrer">Скачать Portable x64</a>
+   {downloads.setup&&<a href={downloads.setup} referrerPolicy="no-referrer">Скачать Setup x64</a>}
+   <small>{!downloads.setup&&'Распакуйте ZIP и запустите BlackCodexDialog.exe. '}UNSIGNED · Windows может показать предупреждение SmartScreen. Не отключайте системную защиту.</small>
  </div>;
 }
