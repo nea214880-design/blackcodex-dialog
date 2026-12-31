@@ -1,28 +1,31 @@
-# BLACK CODEX DIALOG 0.8 — open-source beta / source only
+# BLACK CODEX DIALOG 0.8
 
-> **v0.8.0-beta.3 source beta — First 50:** email-verified public beta admission is operator controlled, starts closed, and has 50 new-user places. Includes the 12 New Year Cyberraven stickers. Windows links, including Open in the app, stay hidden until the accepted unsigned artifacts are published. Project web address: [dialog.blackcodexvoice.xyz](https://dialog.blackcodexvoice.xyz) (closed registration until the owner authorizes opening). One confirmation and one password-reset message were delivered in an isolated owner-observed test; no public deployment, open registration or binary approval is claimed.
+A self-hostable messenger for friends and small teams. DIALOG supports direct and group chats, contacts, attachments and calls. [Русский README](README-RU.md)
 
-> AUTH RC: isolated Gatekeeper candidate with email verification/password recovery and refreshed auth screens. New self-service registrations require email confirmation; SMTP is disabled by default. Previous source-only and binary approval gates are not superseded. Public registration remains closed. Public deployment and real production mail configuration must pass the remaining release gates. See [release gates](docs/RELEASE-GATES.md).
+## Try the beta
 
-A self-hostable messenger for friends and small teams, with direct and group chats, voice calls and a web interface. Keep your service and message history on infrastructure you control.
+- **[Open the web app](https://dialog.blackcodexvoice.xyz)** in your browser. The “First 50” pilot opened on 30 December 2026 for up to 50 **new** accounts. Existing accounts do not use those places. New users must confirm their email; registration closes when the limit is reached.
+- **[Download Windows x64 Portable (ZIP, UNSIGNED)](https://github.com/nea214880-design/blackcodex-dialog/releases/download/v0.8.0-beta.3/DIALOG-0.8.0-beta.3-Windows-x64-Portable-UNSIGNED.zip)**. Extract the entire ZIP into its own folder and open `BlackCodexDialog.exe`. No installer is needed. The default destination is the hosted DIALOG service; you can also select your own server.
+- [Linux amd64 server runtime (.tar.gz)](https://github.com/nea214880-design/blackcodex-dialog/releases/download/v0.8.0-beta.3/DIALOG-0.8.0-beta.3-SERVER-LINUX-AMD64.tar.gz) · [SHA-256 checksums](https://github.com/nea214880-design/blackcodex-dialog/releases/download/v0.8.0-beta.3/SHA256SUMS.txt) · [Release notes](https://github.com/nea214880-design/blackcodex-dialog/releases/tag/v0.8.0-beta.3). The runtime archive is not an OCI image or a complete Docker deployment. A local self-host needs the repository's deployment scripts and dependencies.
 
-**v0.8.0-beta.3: source-only beta, AGPL-3.0-only.** No downloadable server packages, Docker images, Windows executables or installers are distributed in this source tree. Binary distribution and public-facing deployment remain gated; trusted code signing is pursued separately. See the [release gates](docs/RELEASE-GATES.md) before considering installation.
+**Windows safety:** the Portable package has no Authenticode signature. Check its SHA-256 against the release checksum before extracting it. If SmartScreen or Defender blocks it, stop and use the web app. **Setup.exe is not published**: SmartScreen blocked the native installer test, so installation and uninstallation were not accepted. The project does not have a SignPath signature or approval.
 
-- Direct and group messages, contacts, reactions, stickers, attachments and image preview.
-- LiveKit-powered voice, camera and screen sharing (previously tested in 0.7; first native Portable launch and login confirmed; repeat launch blocked by SmartScreen).
-- Local Onest font, light/dark themes, Russian and English UI.
-- Go, PostgreSQL, React/TypeScript, Electron and LiveKit. TLS/WSS and WebRTC transport encryption, **not end-to-end encryption**.
+## What works
 
-[Русский README](README-RU.md) · [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Local self-host (EN)](docs/SELF-HOST-EN.md) · [Local self-host (RU)](docs/SELF-HOST-RU.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md)
+- Direct and group messages, contacts, reactions, stickers (including 12 New Year Cyberravens), attachments and image preview.
+- LiveKit voice, camera and screen sharing were exercised in 0.7. The beta.3 Windows check was narrower: sign-in to the hosted service and returning from the system tray; local FLAC, Opus/WebM and VP8 decoding with stock and replacement FFmpeg DLLs; Direct3D 11 hardware rendering on one Windows 11 / Intel Arc B580 system. It was not a new end-to-end Internet call test or a compatibility guarantee for other hardware.
+- The UI includes local Onest fonts, light and dark themes, and Russian and English. DIALOG uses Go, PostgreSQL, React/TypeScript, Electron and LiveKit. TLS/WSS and WebRTC protect data in transit; DIALOG **does not provide end-to-end encryption**.
 
 ![Chat preview](docs/screenshots/chat-dark.png)
 
-Screenshots show synthetic test accounts from the accepted 0.7 UI, not production users. A clean loopback Docker installation, TLS, a closed registration boundary and API login were verified for the 0.8 candidate. This is not a public-service, WAN, complete Windows or media acceptance statement. Current pinned runtime dependencies have unresolved security findings; use the local profile for isolated development evaluation only and never with real user data. Do not expose it to the Internet.
+[Screenshots](docs/screenshots/README.md) use synthetic accounts, not production users.
 
-Build from source: [local build and install (EN)](docs/SELF-HOST-EN.md), [BUILD-RU.md](scripts/BUILD-RU.md). CI is manual-only on the reviewed default branch and does not upload artifacts; automatic PR builds are disabled pending build-tool remediation. Windows packaging source is provided for review and local development; ready-made binaries are withheld. No signing endorsement or signature is claimed.
+## Self-hosting and development
 
-Project source license: [AGPL-3.0-only](LICENSE). See [scope and notices](COPYRIGHT.md).
+Start with the [local self-host guide (EN)](docs/SELF-HOST-EN.md) or [RU](docs/SELF-HOST-RU.md). The repository's Docker profile is **loopback-only**, with registration closed and SMTP off by default. It is not the public pilot configuration. Use synthetic data for local evaluation. The pinned development images have unresolved security findings; do not expose this profile to the Internet. This release does not distribute OCI images.
 
-[AUTH screens / Экраны авторизации](docs/screenshots/README.md) · [Login / Вход](docs/screenshots/auth-desktop-dark-login.png) · [Mobile registration / Регистрация](docs/screenshots/auth-mobile-light-register.png).
+[Build instructions (RU)](scripts/BUILD-RU.md) · [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md)
 
-[Final AUTH source audit (30 Dec 2026)](docs/SOURCE-AUDIT.md).
+CI is manual on the reviewed default branch and does not upload release artifacts. Automatic pull-request builds remain disabled pending build-tool remediation. See the [pre-publication gate record](docs/RELEASE-GATES.md) and [AUTH source audit](docs/SOURCE-AUDIT.md) for the scope of earlier checks.
+
+Project-owned code: [AGPL-3.0-only](LICENSE). Third-party components retain their own licences: [scope](COPYRIGHT.md), [notices](THIRD-PARTY-NOTICES.md), [source SBOM](SBOM.cdx.json).
